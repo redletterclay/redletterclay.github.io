@@ -7,6 +7,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 
 export const Products: CollectionConfig<'products'> = {
   slug: 'products',
+  enableQueryPresets: true,
   defaultSort: '_order',
   access: {
     create: authenticated,

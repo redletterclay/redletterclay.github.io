@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict yWQG2L809bLOHI0O7YKM3fs7ZdeOUfBuhkNQjPwaLJlYTtLRFAK8WwP0zeAmTtp
+\restrict 1JcOuHvPB04kDYg0FYztUfTKUTsur6RaSm587zGBYTGf5Ly9RGD9zIj3Q1nnN37
 
--- Dumped from database version 16.13 (Debian 16.13-1.pgdg13+1)
--- Dumped by pg_dump version 16.13 (Debian 16.13-1.pgdg13+1)
+-- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
+-- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -399,6 +399,48 @@ CREATE TYPE public.enum_payload_jobs_log_task_slug AS ENUM (
 CREATE TYPE public.enum_payload_jobs_task_slug AS ENUM (
     'inline',
     'schedulePublish'
+);
+
+
+--
+-- Name: enum_payload_query_presets_access_delete_constraint; Type: TYPE; Schema: public; Owner: -
+--
+
+CREATE TYPE public.enum_payload_query_presets_access_delete_constraint AS ENUM (
+    'everyone',
+    'onlyMe',
+    'specificUsers'
+);
+
+
+--
+-- Name: enum_payload_query_presets_access_read_constraint; Type: TYPE; Schema: public; Owner: -
+--
+
+CREATE TYPE public.enum_payload_query_presets_access_read_constraint AS ENUM (
+    'everyone',
+    'onlyMe',
+    'specificUsers'
+);
+
+
+--
+-- Name: enum_payload_query_presets_access_update_constraint; Type: TYPE; Schema: public; Owner: -
+--
+
+CREATE TYPE public.enum_payload_query_presets_access_update_constraint AS ENUM (
+    'everyone',
+    'onlyMe',
+    'specificUsers'
+);
+
+
+--
+-- Name: enum_payload_query_presets_related_collection; Type: TYPE; Schema: public; Owner: -
+--
+
+CREATE TYPE public.enum_payload_query_presets_related_collection AS ENUM (
+    'products'
 );
 
 
@@ -2641,6 +2683,80 @@ ALTER SEQUENCE public.payload_preferences_rels_id_seq OWNED BY public.payload_pr
 
 
 --
+-- Name: payload_query_presets; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.payload_query_presets (
+    id integer NOT NULL,
+    title character varying NOT NULL,
+    is_shared boolean DEFAULT false,
+    access_read_constraint public.enum_payload_query_presets_access_read_constraint DEFAULT 'onlyMe'::public.enum_payload_query_presets_access_read_constraint,
+    access_update_constraint public.enum_payload_query_presets_access_update_constraint DEFAULT 'onlyMe'::public.enum_payload_query_presets_access_update_constraint,
+    access_delete_constraint public.enum_payload_query_presets_access_delete_constraint DEFAULT 'onlyMe'::public.enum_payload_query_presets_access_delete_constraint,
+    "where" jsonb,
+    columns jsonb,
+    group_by character varying,
+    related_collection public.enum_payload_query_presets_related_collection NOT NULL,
+    is_temp boolean,
+    updated_at timestamp(3) with time zone DEFAULT now() NOT NULL,
+    created_at timestamp(3) with time zone DEFAULT now() NOT NULL
+);
+
+
+--
+-- Name: payload_query_presets_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.payload_query_presets_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: payload_query_presets_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.payload_query_presets_id_seq OWNED BY public.payload_query_presets.id;
+
+
+--
+-- Name: payload_query_presets_rels; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.payload_query_presets_rels (
+    id integer NOT NULL,
+    "order" integer,
+    parent_id integer NOT NULL,
+    path character varying NOT NULL,
+    users_id integer
+);
+
+
+--
+-- Name: payload_query_presets_rels_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.payload_query_presets_rels_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: payload_query_presets_rels_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.payload_query_presets_rels_id_seq OWNED BY public.payload_query_presets_rels.id;
+
+
+--
 -- Name: posts; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -3543,6 +3659,20 @@ ALTER TABLE ONLY public.payload_preferences ALTER COLUMN id SET DEFAULT nextval(
 --
 
 ALTER TABLE ONLY public.payload_preferences_rels ALTER COLUMN id SET DEFAULT nextval('public.payload_preferences_rels_id_seq'::regclass);
+
+
+--
+-- Name: payload_query_presets id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payload_query_presets ALTER COLUMN id SET DEFAULT nextval('public.payload_query_presets_id_seq'::regclass);
+
+
+--
+-- Name: payload_query_presets_rels id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payload_query_presets_rels ALTER COLUMN id SET DEFAULT nextval('public.payload_query_presets_rels_id_seq'::regclass);
 
 
 --
@@ -4751,6 +4881,7 @@ COPY public.media (id, alt, caption, folder_id, updated_at, created_at, url, thu
 294	juicer-03.jpg	\N	\N	2026-03-17 18:18:41.253+00	2026-03-17 18:18:40.731+00	/api/media/file/juicer-03.jpg	/api/media/file/juicer-03-300x200.jpg	juicer-03.jpg	image/jpeg	226839	2000	1333	50	50	/api/media/file/juicer-03-300x200.jpg	300	200	image/jpeg	5911	juicer-03-300x200.jpg	/api/media/file/juicer-03-500x500.jpg	500	500	image/jpeg	25886	juicer-03-500x500.jpg	/api/media/file/juicer-03-600x400.jpg	600	400	image/jpeg	19710	juicer-03-600x400.jpg	/api/media/file/juicer-03-900x600.jpg	900	600	image/jpeg	41444	juicer-03-900x600.jpg	/api/media/file/juicer-03-1400x933.jpg	1400	933	image/jpeg	92503	juicer-03-1400x933.jpg	/api/media/file/juicer-03-1920x1280.jpg	1920	1280	image/jpeg	157986	juicer-03-1920x1280.jpg	/api/media/file/juicer-03-1200x630.jpg	1200	630	image/jpeg	61862	juicer-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/juicer-03.jpg
 295	juicer-04.jpg	\N	\N	2026-03-17 18:18:42.722+00	2026-03-17 18:18:41.923+00	/api/media/file/juicer-04.jpg	/api/media/file/juicer-04-300x200.jpg	juicer-04.jpg	image/jpeg	222087	2000	1333	50	50	/api/media/file/juicer-04-300x200.jpg	300	200	image/jpeg	6307	juicer-04-300x200.jpg	/api/media/file/juicer-04-500x500.jpg	500	500	image/jpeg	25207	juicer-04-500x500.jpg	/api/media/file/juicer-04-600x400.jpg	600	400	image/jpeg	19971	juicer-04-600x400.jpg	/api/media/file/juicer-04-900x600.jpg	900	600	image/jpeg	40727	juicer-04-900x600.jpg	/api/media/file/juicer-04-1400x933.jpg	1400	933	image/jpeg	88853	juicer-04-1400x933.jpg	/api/media/file/juicer-04-1920x1280.jpg	1920	1280	image/jpeg	151155	juicer-04-1920x1280.jpg	/api/media/file/juicer-04-1200x630.jpg	1200	630	image/jpeg	58802	juicer-04-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/juicer-04.jpg
 296	juicer-05.jpg	\N	\N	2026-03-17 18:18:43.864+00	2026-03-17 18:18:43.307+00	/api/media/file/juicer-05.jpg	/api/media/file/juicer-05-300x200.jpg	juicer-05.jpg	image/jpeg	200959	2000	1333	50	50	/api/media/file/juicer-05-300x200.jpg	300	200	image/jpeg	5667	juicer-05-300x200.jpg	/api/media/file/juicer-05-500x500.jpg	500	500	image/jpeg	23038	juicer-05-500x500.jpg	/api/media/file/juicer-05-600x400.jpg	600	400	image/jpeg	17903	juicer-05-600x400.jpg	/api/media/file/juicer-05-900x600.jpg	900	600	image/jpeg	36549	juicer-05-900x600.jpg	/api/media/file/juicer-05-1400x933.jpg	1400	933	image/jpeg	79870	juicer-05-1400x933.jpg	/api/media/file/juicer-05-1920x1280.jpg	1920	1280	image/jpeg	136250	juicer-05-1920x1280.jpg	/api/media/file/juicer-05-1200x630.jpg	1200	630	image/jpeg	51684	juicer-05-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/juicer-05.jpg
+891	Turquoise Ceramic Bowl	\N	\N	2026-11-30 02:07:28.398+00	2026-11-30 02:07:25.934+00	/api/media/file/B-0015-BLU-thumb.jpg	\N	B-0015-BLU-thumb.jpg	image/jpeg	81798	400	400	50	50	/api/media/file/B-0015-BLU-thumb-300x300.jpg	300	300	image/jpeg	7222	B-0015-BLU-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/B-0015-BLU-thumb.jpg
 297	juicer-process-01.jpg	\N	\N	2026-03-17 18:18:45.343+00	2026-03-17 18:18:44.488+00	/api/media/file/juicer-process-01.jpg	/api/media/file/juicer-process-01-300x400.jpg	juicer-process-01.jpg	image/jpeg	837373	4284	5712	50	50	/api/media/file/juicer-process-01-300x400.jpg	300	400	image/jpeg	26670	juicer-process-01-300x400.jpg	/api/media/file/juicer-process-01-500x500.jpg	500	500	image/jpeg	42604	juicer-process-01-500x500.jpg	/api/media/file/juicer-process-01-600x800.jpg	600	800	image/jpeg	77787	juicer-process-01-600x800.jpg	/api/media/file/juicer-process-01-900x1200.jpg	900	1200	image/jpeg	147298	juicer-process-01-900x1200.jpg	/api/media/file/juicer-process-01-1400x1867.jpg	1400	1867	image/jpeg	295642	juicer-process-01-1400x1867.jpg	/api/media/file/juicer-process-01-1920x2560.jpg	1920	2560	image/jpeg	480264	juicer-process-01-1920x2560.jpg	/api/media/file/juicer-process-01-1200x630.jpg	1200	630	image/jpeg	88277	juicer-process-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/juicer-process-01.jpg
 479	\N	\N	\N	2026-04-09 03:53:02.684+00	2026-04-09 03:52:59.729+00	/api/media/file/M-0036-PUR-5.jpg	\N	M-0036-PUR-5.jpg	image/jpeg	759451	1820	1366	50	50	/api/media/file/M-0036-PUR-5-300x225.jpg	300	225	image/jpeg	9535	M-0036-PUR-5-300x225.jpg	/api/media/file/M-0036-PUR-5-500x500.jpg	500	500	image/jpeg	37681	M-0036-PUR-5-500x500.jpg	/api/media/file/M-0036-PUR-5-600x450.jpg	600	450	image/jpeg	32587	M-0036-PUR-5-600x450.jpg	/api/media/file/M-0036-PUR-5-900x675.jpg	900	675	image/jpeg	64510	M-0036-PUR-5-900x675.jpg	/api/media/file/M-0036-PUR-5-1400x1051.jpg	1400	1051	image/jpeg	130400	M-0036-PUR-5-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0036-PUR-5-1200x630.jpg	1200	630	image/jpeg	96409	M-0036-PUR-5-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0036-PUR-5.jpg
 298	juicer-process-02.jpg	\N	\N	2026-03-17 18:18:46.815+00	2026-03-17 18:18:45.896+00	/api/media/file/juicer-process-02.jpg	/api/media/file/juicer-process-02-300x400.jpg	juicer-process-02.jpg	image/jpeg	518667	3506	4675	50	50	/api/media/file/juicer-process-02-300x400.jpg	300	400	image/jpeg	24868	juicer-process-02-300x400.jpg	/api/media/file/juicer-process-02-500x500.jpg	500	500	image/jpeg	42186	juicer-process-02-500x500.jpg	/api/media/file/juicer-process-02-600x800.jpg	600	800	image/jpeg	72073	juicer-process-02-600x800.jpg	/api/media/file/juicer-process-02-900x1200.jpg	900	1200	image/jpeg	134908	juicer-process-02-900x1200.jpg	/api/media/file/juicer-process-02-1400x1867.jpg	1400	1867	image/jpeg	263745	juicer-process-02-1400x1867.jpg	/api/media/file/juicer-process-02-1920x2560.jpg	1920	2560	image/jpeg	421413	juicer-process-02-1920x2560.jpg	/api/media/file/juicer-process-02-1200x630.jpg	1200	630	image/jpeg	81358	juicer-process-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/juicer-process-02.jpg
@@ -5194,6 +5325,7 @@ COPY public.media (id, alt, caption, folder_id, updated_at, created_at, url, thu
 772	Handmade Ceramic Mug - Levender glaze over speckled terracotta	\N	\N	2026-10-22 00:20:41.186+00	2026-10-22 00:20:39.354+00	/api/media/file/M-0060-PUR-01.jpg	\N	M-0060-PUR-01.jpg	image/jpeg	725850	1820	1366	50	50	/api/media/file/M-0060-PUR-01-300x225.jpg	300	225	image/jpeg	8119	M-0060-PUR-01-300x225.jpg	/api/media/file/M-0060-PUR-01-500x500.jpg	500	500	image/jpeg	29820	M-0060-PUR-01-500x500.jpg	/api/media/file/M-0060-PUR-01-600x450.jpg	600	450	image/jpeg	25737	M-0060-PUR-01-600x450.jpg	/api/media/file/M-0060-PUR-01-900x675.jpg	900	675	image/jpeg	52049	M-0060-PUR-01-900x675.jpg	/api/media/file/M-0060-PUR-01-1400x1051.jpg	1400	1051	image/jpeg	112189	M-0060-PUR-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0060-PUR-01-1200x630.jpg	1200	630	image/jpeg	79059	M-0060-PUR-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0060-PUR-01.jpg
 775	Handmade Ceramic Mug - Levender glaze over speckled terracotta	\N	\N	2026-10-22 00:21:04.568+00	2026-10-22 00:21:02.648+00	/api/media/file/M-0060-PUR-5.jpg	\N	M-0060-PUR-5.jpg	image/jpeg	884537	1820	1366	50	50	/api/media/file/M-0060-PUR-5-300x225.jpg	300	225	image/jpeg	9485	M-0060-PUR-5-300x225.jpg	/api/media/file/M-0060-PUR-5-500x500.jpg	500	500	image/jpeg	35489	M-0060-PUR-5-500x500.jpg	/api/media/file/M-0060-PUR-5-600x450.jpg	600	450	image/jpeg	30448	M-0060-PUR-5-600x450.jpg	/api/media/file/M-0060-PUR-5-900x675.jpg	900	675	image/jpeg	61449	M-0060-PUR-5-900x675.jpg	/api/media/file/M-0060-PUR-5-1400x1051.jpg	1400	1051	image/jpeg	132102	M-0060-PUR-5-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0060-PUR-5-1200x630.jpg	1200	630	image/jpeg	89352	M-0060-PUR-5-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0060-PUR-5.jpg
 773	Handmade Ceramic Mug - Levender glaze over speckled terracotta	\N	\N	2026-10-22 00:51:16.98+00	2026-10-22 00:20:40.192+00	/api/media/file/M-0060-PUR-02.jpg	/api/media/file/M-0060-PUR-02-300x225.jpg	M-0060-PUR-02.jpg	image/jpeg	702094	1820	1366	50	50	/api/media/file/M-0060-PUR-02-300x225.jpg	300	225	image/jpeg	7636	M-0060-PUR-02-300x225.jpg	/api/media/file/M-0060-PUR-02-500x500.jpg	500	500	image/jpeg	29085	M-0060-PUR-02-500x500.jpg	/api/media/file/M-0060-PUR-02-600x450.jpg	600	450	image/jpeg	24949	M-0060-PUR-02-600x450.jpg	/api/media/file/M-0060-PUR-02-900x675.jpg	900	675	image/jpeg	50647	M-0060-PUR-02-900x675.jpg	/api/media/file/M-0060-PUR-02-1400x1051.jpg	1400	1051	image/jpeg	108703	M-0060-PUR-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0060-PUR-02-1200x630.jpg	1200	630	image/jpeg	73628	M-0060-PUR-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0060-PUR-02.jpg
+888	Turquoise Ceramic Bowl	\N	\N	2026-11-30 02:07:26.415+00	2026-11-30 02:07:24.103+00	/api/media/file/B-0015-BLU-01.jpg	\N	B-0015-BLU-01.jpg	image/jpeg	910201	1820	1366	50	50	/api/media/file/B-0015-BLU-01-300x225.jpg	300	225	image/jpeg	9489	B-0015-BLU-01-300x225.jpg	/api/media/file/B-0015-BLU-01-500x500.jpg	500	500	image/jpeg	36604	B-0015-BLU-01-500x500.jpg	/api/media/file/B-0015-BLU-01-600x450.jpg	600	450	image/jpeg	31482	B-0015-BLU-01-600x450.jpg	/api/media/file/B-0015-BLU-01-900x675.jpg	900	675	image/jpeg	64231	B-0015-BLU-01-900x675.jpg	/api/media/file/B-0015-BLU-01-1400x1051.jpg	1400	1051	image/jpeg	137724	B-0015-BLU-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0015-BLU-01-1200x630.jpg	1200	630	image/jpeg	85346	B-0015-BLU-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0015-BLU-01.jpg
 774	Handmade Ceramic Mug - Levender glaze over speckled terracotta	\N	\N	2026-10-22 00:51:21.749+00	2026-10-22 00:20:41.215+00	/api/media/file/M-0060-PUR-03.jpg	/api/media/file/M-0060-PUR-03-300x225.jpg	M-0060-PUR-03.jpg	image/jpeg	795438	1820	1366	50	50	/api/media/file/M-0060-PUR-03-300x225.jpg	300	225	image/jpeg	9729	M-0060-PUR-03-300x225.jpg	/api/media/file/M-0060-PUR-03-500x500.jpg	500	500	image/jpeg	35980	M-0060-PUR-03-500x500.jpg	/api/media/file/M-0060-PUR-03-600x450.jpg	600	450	image/jpeg	30956	M-0060-PUR-03-600x450.jpg	/api/media/file/M-0060-PUR-03-900x675.jpg	900	675	image/jpeg	61366	M-0060-PUR-03-900x675.jpg	/api/media/file/M-0060-PUR-03-1400x1051.jpg	1400	1051	image/jpeg	127182	M-0060-PUR-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0060-PUR-03-1200x630.jpg	1200	630	image/jpeg	88946	M-0060-PUR-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0060-PUR-03.jpg
 776	Handmade Ceramic Mug - Levender glaze over speckled terracotta	\N	\N	2026-10-22 00:51:26.549+00	2026-10-22 00:21:03.009+00	/api/media/file/M-0060-PUR-thumb-1.jpg	/api/media/file/M-0060-PUR-thumb-1-300x300.jpg	M-0060-PUR-thumb-1.jpg	image/jpeg	152594	400	400	50	50	/api/media/file/M-0060-PUR-thumb-1-300x300.jpg	300	300	image/jpeg	12814	M-0060-PUR-thumb-1-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0060-PUR-thumb-1.jpg
 770	Ceramic Petal Trays	\N	\N	2026-10-22 01:46:53.802+00	2026-10-16 23:30:23.192+00	/api/media/file/petal-trays-02-P.jpg	/api/media/file/petal-trays-02-P-300x375.jpg	petal-trays-02-P.jpg	image/jpeg	1471518	1600	2000	50	50	/api/media/file/petal-trays-02-P-300x375.jpg	300	375	image/jpeg	31594	petal-trays-02-P-300x375.jpg	/api/media/file/petal-trays-02-P-500x500.jpg	500	500	image/jpeg	72817	petal-trays-02-P-500x500.jpg	/api/media/file/petal-trays-02-P-600x750.jpg	600	750	image/jpeg	127816	petal-trays-02-P-600x750.jpg	/api/media/file/petal-trays-02-P-900x1125.jpg	900	1125	image/jpeg	281421	petal-trays-02-P-900x1125.jpg	/api/media/file/petal-trays-02-P-1400x1750.jpg	1400	1750	image/jpeg	606671	petal-trays-02-P-1400x1750.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/petal-trays-02-P-1200x630.jpg	1200	630	image/jpeg	201564	petal-trays-02-P-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/petal-trays-02-P.jpg
@@ -5204,6 +5336,7 @@ COPY public.media (id, alt, caption, folder_id, updated_at, created_at, url, thu
 836	Stoneware Mug - Purple on Terracotta	\N	\N	2026-10-30 00:40:08.567+00	2026-10-30 00:40:05.565+00	/api/media/file/M-0070-PUR-02.jpg	\N	M-0070-PUR-02.jpg	image/jpeg	719291	1820	1366	50	50	/api/media/file/M-0070-PUR-02-300x225.jpg	300	225	image/jpeg	7320	M-0070-PUR-02-300x225.jpg	/api/media/file/M-0070-PUR-02-500x500.jpg	500	500	image/jpeg	27025	M-0070-PUR-02-500x500.jpg	/api/media/file/M-0070-PUR-02-600x450.jpg	600	450	image/jpeg	23435	M-0070-PUR-02-600x450.jpg	/api/media/file/M-0070-PUR-02-900x675.jpg	900	675	image/jpeg	47951	M-0070-PUR-02-900x675.jpg	/api/media/file/M-0070-PUR-02-1400x1051.jpg	1400	1051	image/jpeg	104563	M-0070-PUR-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0070-PUR-02-1200x630.jpg	1200	630	image/jpeg	64612	M-0070-PUR-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0070-PUR-02.jpg
 851	Stoneware Ceramic Bowl - Purple over Terracotta	\N	\N	2026-11-06 02:21:27.205+00	2026-11-06 02:21:24.779+00	/api/media/file/B-0014-PUR-03.jpg	\N	B-0014-PUR-03.jpg	image/jpeg	1056002	1820	1366	50	50	/api/media/file/B-0014-PUR-03-300x225.jpg	300	225	image/jpeg	10744	B-0014-PUR-03-300x225.jpg	/api/media/file/B-0014-PUR-03-500x500.jpg	500	500	image/jpeg	43572	B-0014-PUR-03-500x500.jpg	/api/media/file/B-0014-PUR-03-600x450.jpg	600	450	image/jpeg	37010	B-0014-PUR-03-600x450.jpg	/api/media/file/B-0014-PUR-03-900x675.jpg	900	675	image/jpeg	76503	B-0014-PUR-03-900x675.jpg	/api/media/file/B-0014-PUR-03-1400x1051.jpg	1400	1051	image/jpeg	162681	B-0014-PUR-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0014-PUR-03-1200x630.jpg	1200	630	image/jpeg	108364	B-0014-PUR-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0014-PUR-03.jpg
 778	Handmade Ceramic Mug - Levender glaze over speckled terracotta	\N	\N	2026-10-22 01:46:21.991+00	2026-10-22 00:53:29.476+00	/api/media/file/M-0061-PUR-02.jpg	/api/media/file/M-0061-PUR-02-300x225.jpg	M-0061-PUR-02.jpg	image/jpeg	560509	1820	1366	50	50	/api/media/file/M-0061-PUR-02-300x225.jpg	300	225	image/jpeg	7515	M-0061-PUR-02-300x225.jpg	/api/media/file/M-0061-PUR-02-500x500.jpg	500	500	image/jpeg	27059	M-0061-PUR-02-500x500.jpg	/api/media/file/M-0061-PUR-02-600x450.jpg	600	450	image/jpeg	23622	M-0061-PUR-02-600x450.jpg	/api/media/file/M-0061-PUR-02-900x675.jpg	900	675	image/jpeg	45228	M-0061-PUR-02-900x675.jpg	/api/media/file/M-0061-PUR-02-1400x1051.jpg	1400	1051	image/jpeg	90640	M-0061-PUR-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0061-PUR-02-1200x630.jpg	1200	630	image/jpeg	61352	M-0061-PUR-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0061-PUR-02.jpg
+890	Turquoise Ceramic Bowl	\N	\N	2026-11-30 02:07:27.226+00	2026-11-30 02:07:25.373+00	/api/media/file/B-0015-BLU-03.jpg	\N	B-0015-BLU-03.jpg	image/jpeg	761880	1820	1366	50	50	/api/media/file/B-0015-BLU-03-300x225.jpg	300	225	image/jpeg	8087	B-0015-BLU-03-300x225.jpg	/api/media/file/B-0015-BLU-03-500x500.jpg	500	500	image/jpeg	31595	B-0015-BLU-03-500x500.jpg	/api/media/file/B-0015-BLU-03-600x450.jpg	600	450	image/jpeg	26968	B-0015-BLU-03-600x450.jpg	/api/media/file/B-0015-BLU-03-900x675.jpg	900	675	image/jpeg	56119	B-0015-BLU-03-900x675.jpg	/api/media/file/B-0015-BLU-03-1400x1051.jpg	1400	1051	image/jpeg	125359	B-0015-BLU-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0015-BLU-03-1200x630.jpg	1200	630	image/jpeg	84347	B-0015-BLU-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0015-BLU-03.jpg
 779	Handmade Ceramic Mug - Levender glaze over speckled terracotta	\N	\N	2026-10-22 01:46:31.034+00	2026-10-22 00:53:31.64+00	/api/media/file/M-0061-PUR-04.jpg	/api/media/file/M-0061-PUR-04-300x225.jpg	M-0061-PUR-04.jpg	image/jpeg	779114	1820	1366	50	50	/api/media/file/M-0061-PUR-04-300x225.jpg	300	225	image/jpeg	10249	M-0061-PUR-04-300x225.jpg	/api/media/file/M-0061-PUR-04-500x500.jpg	500	500	image/jpeg	35877	M-0061-PUR-04-500x500.jpg	/api/media/file/M-0061-PUR-04-600x450.jpg	600	450	image/jpeg	31237	M-0061-PUR-04-600x450.jpg	/api/media/file/M-0061-PUR-04-900x675.jpg	900	675	image/jpeg	59443	M-0061-PUR-04-900x675.jpg	/api/media/file/M-0061-PUR-04-1400x1051.jpg	1400	1051	image/jpeg	120317	M-0061-PUR-04-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0061-PUR-04-1200x630.jpg	1200	630	image/jpeg	81276	M-0061-PUR-04-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0061-PUR-04.jpg
 855	Stoneware Mug - Turquoise on Speckled Terracotta	\N	\N	2026-11-06 03:12:37.136+00	2026-11-06 03:12:32.86+00	/api/media/file/M-0071-BLU-03.jpg	\N	M-0071-BLU-03.jpg	image/jpeg	958732	1820	1366	50	50	/api/media/file/M-0071-BLU-03-300x225.jpg	300	225	image/jpeg	9657	M-0071-BLU-03-300x225.jpg	/api/media/file/M-0071-BLU-03-500x500.jpg	500	500	image/jpeg	35934	M-0071-BLU-03-500x500.jpg	/api/media/file/M-0071-BLU-03-600x450.jpg	600	450	image/jpeg	31964	M-0071-BLU-03-600x450.jpg	/api/media/file/M-0071-BLU-03-900x675.jpg	900	675	image/jpeg	65190	M-0071-BLU-03-900x675.jpg	/api/media/file/M-0071-BLU-03-1400x1051.jpg	1400	1051	image/jpeg	139780	M-0071-BLU-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0071-BLU-03-1200x630.jpg	1200	630	image/jpeg	91423	M-0071-BLU-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0071-BLU-03.jpg
 862	Handmade Ceramic Mug - Levender Glaze over Black Slip	\N	\N	2026-11-06 03:24:51.807+00	2026-11-06 03:24:50.545+00	/api/media/file/M-0072-PUR-thumb.jpg	\N	M-0072-PUR-thumb.jpg	image/jpeg	139379	400	400	50	50	/api/media/file/M-0072-PUR-thumb-300x300.jpg	300	300	image/jpeg	13572	M-0072-PUR-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0072-PUR-thumb.jpg
@@ -5268,6 +5401,54 @@ COPY public.media (id, alt, caption, folder_id, updated_at, created_at, url, thu
 885	Stoneware Mug - Forest Green over Black Slip	\N	\N	2026-11-11 04:15:05.296+00	2026-11-11 04:15:03.493+00	/api/media/file/M-0076-GRN-thumb.jpg	\N	M-0076-GRN-thumb.jpg	image/jpeg	124575	400	400	50	50	/api/media/file/M-0076-GRN-thumb-300x300.jpg	300	300	image/jpeg	10761	M-0076-GRN-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0076-GRN-thumb.jpg
 886	Stoneware Mug - Forest Green over Black Slip	\N	\N	2026-11-11 04:15:11.496+00	2026-11-11 04:15:06.186+00	/api/media/file/M-0076-GRN-3.jpg	\N	M-0076-GRN-3.jpg	image/jpeg	688798	1820	1366	50	50	/api/media/file/M-0076-GRN-3-300x225.jpg	300	225	image/jpeg	7350	M-0076-GRN-3-300x225.jpg	/api/media/file/M-0076-GRN-3-500x500.jpg	500	500	image/jpeg	28607	M-0076-GRN-3-500x500.jpg	/api/media/file/M-0076-GRN-3-600x450.jpg	600	450	image/jpeg	24407	M-0076-GRN-3-600x450.jpg	/api/media/file/M-0076-GRN-3-900x675.jpg	900	675	image/jpeg	49993	M-0076-GRN-3-900x675.jpg	/api/media/file/M-0076-GRN-3-1400x1051.jpg	1400	1051	image/jpeg	108164	M-0076-GRN-3-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0076-GRN-3-1200x630.jpg	1200	630	image/jpeg	69471	M-0076-GRN-3-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0076-GRN-3.jpg
 887	Stoneware Mug - Forest Green over Black Slip	\N	\N	2026-11-11 04:15:13.654+00	2026-11-11 04:15:08.599+00	/api/media/file/M-0076-GRN-6.jpg	\N	M-0076-GRN-6.jpg	image/jpeg	876716	1820	1366	50	50	/api/media/file/M-0076-GRN-6-300x225.jpg	300	225	image/jpeg	9400	M-0076-GRN-6-300x225.jpg	/api/media/file/M-0076-GRN-6-500x500.jpg	500	500	image/jpeg	35263	M-0076-GRN-6-500x500.jpg	/api/media/file/M-0076-GRN-6-600x450.jpg	600	450	image/jpeg	30452	M-0076-GRN-6-600x450.jpg	/api/media/file/M-0076-GRN-6-900x675.jpg	900	675	image/jpeg	61736	M-0076-GRN-6-900x675.jpg	/api/media/file/M-0076-GRN-6-1400x1051.jpg	1400	1051	image/jpeg	132472	M-0076-GRN-6-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0076-GRN-6-1200x630.jpg	1200	630	image/jpeg	87308	M-0076-GRN-6-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0076-GRN-6.jpg
+889	Turquoise Ceramic Bowl	\N	\N	2026-11-30 02:07:28.113+00	2026-11-30 02:07:24.87+00	/api/media/file/B-0015-BLU-02.jpg	\N	B-0015-BLU-02.jpg	image/jpeg	601288	1820	1366	50	50	/api/media/file/B-0015-BLU-02-300x225.jpg	300	225	image/jpeg	6325	B-0015-BLU-02-300x225.jpg	/api/media/file/B-0015-BLU-02-500x500.jpg	500	500	image/jpeg	22782	B-0015-BLU-02-500x500.jpg	/api/media/file/B-0015-BLU-02-600x450.jpg	600	450	image/jpeg	19950	B-0015-BLU-02-600x450.jpg	/api/media/file/B-0015-BLU-02-900x675.jpg	900	675	image/jpeg	38965	B-0015-BLU-02-900x675.jpg	/api/media/file/B-0015-BLU-02-1400x1051.jpg	1400	1051	image/jpeg	81083	B-0015-BLU-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0015-BLU-02-1200x630.jpg	1200	630	image/jpeg	57942	B-0015-BLU-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0015-BLU-02.jpg
+892	Stoneware Bowl - Glacial Blue	\N	\N	2026-11-30 02:17:11.389+00	2026-11-30 02:17:09.578+00	/api/media/file/B-0016-PUR-01.jpg	\N	B-0016-PUR-01.jpg	image/jpeg	650092	1820	1366	50	50	/api/media/file/B-0016-PUR-01-300x225.jpg	300	225	image/jpeg	7148	B-0016-PUR-01-300x225.jpg	/api/media/file/B-0016-PUR-01-500x500.jpg	500	500	image/jpeg	28719	B-0016-PUR-01-500x500.jpg	/api/media/file/B-0016-PUR-01-600x450.jpg	600	450	image/jpeg	24375	B-0016-PUR-01-600x450.jpg	/api/media/file/B-0016-PUR-01-900x675.jpg	900	675	image/jpeg	49980	B-0016-PUR-01-900x675.jpg	/api/media/file/B-0016-PUR-01-1400x1051.jpg	1400	1051	image/jpeg	104092	B-0016-PUR-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0016-PUR-01-1200x630.jpg	1200	630	image/jpeg	67018	B-0016-PUR-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0016-PUR-01.jpg
+893	Stoneware Bowl - Glacial Blue	\N	\N	2026-11-30 02:17:13.048+00	2026-11-30 02:17:10.121+00	/api/media/file/B-0016-PUR-02.jpg	\N	B-0016-PUR-02.jpg	image/jpeg	542686	1820	1366	50	50	/api/media/file/B-0016-PUR-02-300x225.jpg	300	225	image/jpeg	6264	B-0016-PUR-02-300x225.jpg	/api/media/file/B-0016-PUR-02-500x500.jpg	500	500	image/jpeg	24570	B-0016-PUR-02-500x500.jpg	/api/media/file/B-0016-PUR-02-600x450.jpg	600	450	image/jpeg	21129	B-0016-PUR-02-600x450.jpg	/api/media/file/B-0016-PUR-02-900x675.jpg	900	675	image/jpeg	42337	B-0016-PUR-02-900x675.jpg	/api/media/file/B-0016-PUR-02-1400x1051.jpg	1400	1051	image/jpeg	86896	B-0016-PUR-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0016-PUR-02-1200x630.jpg	1200	630	image/jpeg	62479	B-0016-PUR-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0016-PUR-02.jpg
+894	Stoneware Bowl - Glacial Blue	\N	\N	2026-11-30 02:17:12.605+00	2026-11-30 02:17:10.838+00	/api/media/file/B-0016-PUR-03.jpg	\N	B-0016-PUR-03.jpg	image/jpeg	691730	1820	1366	50	50	/api/media/file/B-0016-PUR-03-300x225.jpg	300	225	image/jpeg	7542	B-0016-PUR-03-300x225.jpg	/api/media/file/B-0016-PUR-03-500x500.jpg	500	500	image/jpeg	29125	B-0016-PUR-03-500x500.jpg	/api/media/file/B-0016-PUR-03-600x450.jpg	600	450	image/jpeg	24936	B-0016-PUR-03-600x450.jpg	/api/media/file/B-0016-PUR-03-900x675.jpg	900	675	image/jpeg	50724	B-0016-PUR-03-900x675.jpg	/api/media/file/B-0016-PUR-03-1400x1051.jpg	1400	1051	image/jpeg	105828	B-0016-PUR-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0016-PUR-03-1200x630.jpg	1200	630	image/jpeg	67383	B-0016-PUR-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0016-PUR-03.jpg
+895	Stoneware Bowl - Glacial Blue	\N	\N	2026-11-30 02:17:13.917+00	2026-11-30 02:17:11.193+00	/api/media/file/B-0016-PUR-thumb.jpg	\N	B-0016-PUR-thumb.jpg	image/jpeg	76245	400	400	50	50	/api/media/file/B-0016-PUR-thumb-300x300.jpg	300	300	image/jpeg	7362	B-0016-PUR-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/B-0016-PUR-thumb.jpg
+896	Stoneware Bowl - Glacial Blue	\N	\N	2026-11-30 02:30:29.16+00	2026-11-30 02:30:27.356+00	/api/media/file/B-0017-PUR-01.jpg	\N	B-0017-PUR-01.jpg	image/jpeg	592403	1820	1366	50	50	/api/media/file/B-0017-PUR-01-300x225.jpg	300	225	image/jpeg	6326	B-0017-PUR-01-300x225.jpg	/api/media/file/B-0017-PUR-01-500x500.jpg	500	500	image/jpeg	22746	B-0017-PUR-01-500x500.jpg	/api/media/file/B-0017-PUR-01-600x450.jpg	600	450	image/jpeg	19551	B-0017-PUR-01-600x450.jpg	/api/media/file/B-0017-PUR-01-900x675.jpg	900	675	image/jpeg	40883	B-0017-PUR-01-900x675.jpg	/api/media/file/B-0017-PUR-01-1400x1051.jpg	1400	1051	image/jpeg	89530	B-0017-PUR-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0017-PUR-01-1200x630.jpg	1200	630	image/jpeg	55466	B-0017-PUR-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0017-PUR-01.jpg
+897	Stoneware Bowl - Glacial Blue	\N	\N	2026-11-30 02:30:30.901+00	2026-11-30 02:30:27.98+00	/api/media/file/B-0017-PUR-02.jpg	\N	B-0017-PUR-02.jpg	image/jpeg	529949	1820	1366	50	50	/api/media/file/B-0017-PUR-02-300x225.jpg	300	225	image/jpeg	5847	B-0017-PUR-02-300x225.jpg	/api/media/file/B-0017-PUR-02-500x500.jpg	500	500	image/jpeg	21175	B-0017-PUR-02-500x500.jpg	/api/media/file/B-0017-PUR-02-600x450.jpg	600	450	image/jpeg	18377	B-0017-PUR-02-600x450.jpg	/api/media/file/B-0017-PUR-02-900x675.jpg	900	675	image/jpeg	37600	B-0017-PUR-02-900x675.jpg	/api/media/file/B-0017-PUR-02-1400x1051.jpg	1400	1051	image/jpeg	79567	B-0017-PUR-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0017-PUR-02-1200x630.jpg	1200	630	image/jpeg	55215	B-0017-PUR-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0017-PUR-02.jpg
+898	Stoneware Bowl - Glacial Blue	\N	\N	2026-11-30 02:30:32.425+00	2026-11-30 02:30:28.766+00	/api/media/file/B-0017-PUR-03.jpg	\N	B-0017-PUR-03.jpg	image/jpeg	597975	1820	1366	50	50	/api/media/file/B-0017-PUR-03-300x225.jpg	300	225	image/jpeg	6517	B-0017-PUR-03-300x225.jpg	/api/media/file/B-0017-PUR-03-500x500.jpg	500	500	image/jpeg	23294	B-0017-PUR-03-500x500.jpg	/api/media/file/B-0017-PUR-03-600x450.jpg	600	450	image/jpeg	20036	B-0017-PUR-03-600x450.jpg	/api/media/file/B-0017-PUR-03-900x675.jpg	900	675	image/jpeg	41051	B-0017-PUR-03-900x675.jpg	/api/media/file/B-0017-PUR-03-1400x1051.jpg	1400	1051	image/jpeg	88132	B-0017-PUR-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/B-0017-PUR-03-1200x630.jpg	1200	630	image/jpeg	57146	B-0017-PUR-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/B-0017-PUR-03.jpg
+899	Stoneware Bowl - Glacial Blue	\N	\N	2026-11-30 02:30:33.463+00	2026-11-30 02:30:29.442+00	/api/media/file/B-0017-PUR-thumb.jpg	\N	B-0017-PUR-thumb.jpg	image/jpeg	73175	400	400	50	50	/api/media/file/B-0017-PUR-thumb-300x300.jpg	300	300	image/jpeg	6850	B-0017-PUR-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/B-0017-PUR-thumb.jpg
+900	Stoneware Mug - Electric blue over black slip	\N	\N	2026-11-30 02:42:59.77+00	2026-11-30 02:42:58.043+00	/api/media/file/M-0077-BLU-01.jpg	\N	M-0077-BLU-01.jpg	image/jpeg	736488	1820	1366	50	50	/api/media/file/M-0077-BLU-01-300x225.jpg	300	225	image/jpeg	8293	M-0077-BLU-01-300x225.jpg	/api/media/file/M-0077-BLU-01-500x500.jpg	500	500	image/jpeg	30352	M-0077-BLU-01-500x500.jpg	/api/media/file/M-0077-BLU-01-600x450.jpg	600	450	image/jpeg	26505	M-0077-BLU-01-600x450.jpg	/api/media/file/M-0077-BLU-01-900x675.jpg	900	675	image/jpeg	53343	M-0077-BLU-01-900x675.jpg	/api/media/file/M-0077-BLU-01-1400x1051.jpg	1400	1051	image/jpeg	112428	M-0077-BLU-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0077-BLU-01-1200x630.jpg	1200	630	image/jpeg	76975	M-0077-BLU-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0077-BLU-01.jpg
+901	Stoneware Mug - Electric blue over black slip	\N	\N	2026-11-30 02:43:01.479+00	2026-11-30 02:42:58.791+00	/api/media/file/M-0077-BLU-02.jpg	\N	M-0077-BLU-02.jpg	image/jpeg	677950	1820	1366	50	50	/api/media/file/M-0077-BLU-02-300x225.jpg	300	225	image/jpeg	7253	M-0077-BLU-02-300x225.jpg	/api/media/file/M-0077-BLU-02-500x500.jpg	500	500	image/jpeg	27224	M-0077-BLU-02-500x500.jpg	/api/media/file/M-0077-BLU-02-600x450.jpg	600	450	image/jpeg	23292	M-0077-BLU-02-600x450.jpg	/api/media/file/M-0077-BLU-02-900x675.jpg	900	675	image/jpeg	47826	M-0077-BLU-02-900x675.jpg	/api/media/file/M-0077-BLU-02-1400x1051.jpg	1400	1051	image/jpeg	102770	M-0077-BLU-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0077-BLU-02-1200x630.jpg	1200	630	image/jpeg	67250	M-0077-BLU-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0077-BLU-02.jpg
+902	Stoneware Mug - Electric blue over black slip	\N	\N	2026-11-30 02:43:02.995+00	2026-11-30 02:42:59.658+00	/api/media/file/M-0077-BLU-03.jpg	\N	M-0077-BLU-03.jpg	image/jpeg	951264	1820	1366	50	50	/api/media/file/M-0077-BLU-03-300x225.jpg	300	225	image/jpeg	10252	M-0077-BLU-03-300x225.jpg	/api/media/file/M-0077-BLU-03-500x500.jpg	500	500	image/jpeg	36937	M-0077-BLU-03-500x500.jpg	/api/media/file/M-0077-BLU-03-600x450.jpg	600	450	image/jpeg	33382	M-0077-BLU-03-600x450.jpg	/api/media/file/M-0077-BLU-03-900x675.jpg	900	675	image/jpeg	67615	M-0077-BLU-03-900x675.jpg	/api/media/file/M-0077-BLU-03-1400x1051.jpg	1400	1051	image/jpeg	142243	M-0077-BLU-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0077-BLU-03-1200x630.jpg	1200	630	image/jpeg	91950	M-0077-BLU-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0077-BLU-03.jpg
+904	Stoneware Mug - Electric blue over black slip	\N	\N	2026-11-30 02:43:06.111+00	2026-11-30 02:43:01.275+00	/api/media/file/M-0077-BLU-thumb.jpg	\N	M-0077-BLU-thumb.jpg	image/jpeg	127663	400	400	50	50	/api/media/file/M-0077-BLU-thumb-300x300.jpg	300	300	image/jpeg	10431	M-0077-BLU-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0077-BLU-thumb.jpg
+903	Stoneware Mug - Electric blue over black slip	\N	\N	2026-11-30 02:43:04.984+00	2026-11-30 02:43:00.514+00	/api/media/file/M-0077-BLU-04.jpg	\N	M-0077-BLU-04.jpg	image/jpeg	948557	1820	1366	50	50	/api/media/file/M-0077-BLU-04-300x225.jpg	300	225	image/jpeg	10803	M-0077-BLU-04-300x225.jpg	/api/media/file/M-0077-BLU-04-500x500.jpg	500	500	image/jpeg	39426	M-0077-BLU-04-500x500.jpg	/api/media/file/M-0077-BLU-04-600x450.jpg	600	450	image/jpeg	34140	M-0077-BLU-04-600x450.jpg	/api/media/file/M-0077-BLU-04-900x675.jpg	900	675	image/jpeg	68585	M-0077-BLU-04-900x675.jpg	/api/media/file/M-0077-BLU-04-1400x1051.jpg	1400	1051	image/jpeg	145467	M-0077-BLU-04-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0077-BLU-04-1200x630.jpg	1200	630	image/jpeg	95626	M-0077-BLU-04-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0077-BLU-04.jpg
+905	Stoneware Mug - Tan & Pink	\N	\N	2026-11-30 03:05:11.542+00	2026-11-30 03:05:09.543+00	/api/media/file/M-0078-PNK-01.jpg	\N	M-0078-PNK-01.jpg	image/jpeg	539977	1820	1366	50	50	/api/media/file/M-0078-PNK-01-300x225.jpg	300	225	image/jpeg	6589	M-0078-PNK-01-300x225.jpg	/api/media/file/M-0078-PNK-01-500x500.jpg	500	500	image/jpeg	23131	M-0078-PNK-01-500x500.jpg	/api/media/file/M-0078-PNK-01-600x450.jpg	600	450	image/jpeg	20127	M-0078-PNK-01-600x450.jpg	/api/media/file/M-0078-PNK-01-900x675.jpg	900	675	image/jpeg	38894	M-0078-PNK-01-900x675.jpg	/api/media/file/M-0078-PNK-01-1400x1051.jpg	1400	1051	image/jpeg	79936	M-0078-PNK-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0078-PNK-01-1200x630.jpg	1200	630	image/jpeg	52270	M-0078-PNK-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0078-PNK-01.jpg
+906	Stoneware Mug - Tan & Pink	\N	\N	2026-11-30 03:05:12.884+00	2026-11-30 03:05:10.206+00	/api/media/file/M-0078-PNK-02.jpg	\N	M-0078-PNK-02.jpg	image/jpeg	478632	1820	1366	50	50	/api/media/file/M-0078-PNK-02-300x225.jpg	300	225	image/jpeg	5504	M-0078-PNK-02-300x225.jpg	/api/media/file/M-0078-PNK-02-500x500.jpg	500	500	image/jpeg	19667	M-0078-PNK-02-500x500.jpg	/api/media/file/M-0078-PNK-02-600x450.jpg	600	450	image/jpeg	17077	M-0078-PNK-02-600x450.jpg	/api/media/file/M-0078-PNK-02-900x675.jpg	900	675	image/jpeg	33712	M-0078-PNK-02-900x675.jpg	/api/media/file/M-0078-PNK-02-1400x1051.jpg	1400	1051	image/jpeg	69889	M-0078-PNK-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0078-PNK-02-1200x630.jpg	1200	630	image/jpeg	43373	M-0078-PNK-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0078-PNK-02.jpg
+907	Stoneware Mug - Tan & Pink	\N	\N	2026-11-30 03:05:14.637+00	2026-11-30 03:05:10.712+00	/api/media/file/M-0078-PNK-03.jpg	\N	M-0078-PNK-03.jpg	image/jpeg	500761	1820	1366	50	50	/api/media/file/M-0078-PNK-03-300x225.jpg	300	225	image/jpeg	6873	M-0078-PNK-03-300x225.jpg	/api/media/file/M-0078-PNK-03-500x500.jpg	500	500	image/jpeg	20925	M-0078-PNK-03-500x500.jpg	/api/media/file/M-0078-PNK-03-600x450.jpg	600	450	image/jpeg	19129	M-0078-PNK-03-600x450.jpg	/api/media/file/M-0078-PNK-03-900x675.jpg	900	675	image/jpeg	34826	M-0078-PNK-03-900x675.jpg	/api/media/file/M-0078-PNK-03-1400x1051.jpg	1400	1051	image/jpeg	67203	M-0078-PNK-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0078-PNK-03-1200x630.jpg	1200	630	image/jpeg	44064	M-0078-PNK-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0078-PNK-03.jpg
+908	Stoneware Mug - Tan & Pink	\N	\N	2026-11-30 03:05:16.248+00	2026-11-30 03:05:11.371+00	/api/media/file/M-0078-PNK-04.jpg	\N	M-0078-PNK-04.jpg	image/jpeg	707525	1820	1366	50	50	/api/media/file/M-0078-PNK-04-300x225.jpg	300	225	image/jpeg	8544	M-0078-PNK-04-300x225.jpg	/api/media/file/M-0078-PNK-04-500x500.jpg	500	500	image/jpeg	29281	M-0078-PNK-04-500x500.jpg	/api/media/file/M-0078-PNK-04-600x450.jpg	600	450	image/jpeg	26059	M-0078-PNK-04-600x450.jpg	/api/media/file/M-0078-PNK-04-900x675.jpg	900	675	image/jpeg	50327	M-0078-PNK-04-900x675.jpg	/api/media/file/M-0078-PNK-04-1400x1051.jpg	1400	1051	image/jpeg	102715	M-0078-PNK-04-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0078-PNK-04-1200x630.jpg	1200	630	image/jpeg	66587	M-0078-PNK-04-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0078-PNK-04.jpg
+909	Stoneware Mug - Tan & Pink	\N	\N	2026-11-30 03:05:17.323+00	2026-11-30 03:05:12.122+00	/api/media/file/M-0078-PNK-thumb.png	\N	M-0078-PNK-thumb.png	image/png	150734	400	400	50	50	/api/media/file/M-0078-PNK-thumb-300x300.png	300	300	image/png	107358	M-0078-PNK-thumb-300x300.png	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0078-PNK-thumb.png
+910	Handmade Ceramic Mug - Pink & White	\N	\N	2026-11-30 03:19:47.763+00	2026-11-30 03:19:45.969+00	/api/media/file/M-0079-PNK-01.jpg	\N	M-0079-PNK-01.jpg	image/jpeg	455088	1820	1366	50	50	/api/media/file/M-0079-PNK-01-300x225.jpg	300	225	image/jpeg	5607	M-0079-PNK-01-300x225.jpg	/api/media/file/M-0079-PNK-01-500x500.jpg	500	500	image/jpeg	19573	M-0079-PNK-01-500x500.jpg	/api/media/file/M-0079-PNK-01-600x450.jpg	600	450	image/jpeg	16996	M-0079-PNK-01-600x450.jpg	/api/media/file/M-0079-PNK-01-900x675.jpg	900	675	image/jpeg	33098	M-0079-PNK-01-900x675.jpg	/api/media/file/M-0079-PNK-01-1400x1051.jpg	1400	1051	image/jpeg	67543	M-0079-PNK-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0079-PNK-01-1200x630.jpg	1200	630	image/jpeg	44268	M-0079-PNK-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0079-PNK-01.jpg
+912	Handmade Ceramic Mug - Pink & White	\N	\N	2026-11-30 03:19:48.699+00	2026-11-30 03:19:47.194+00	/api/media/file/M-0079-PNK-03.jpg	\N	M-0079-PNK-03.jpg	image/jpeg	542660	1820	1366	50	50	/api/media/file/M-0079-PNK-03-300x225.jpg	300	225	image/jpeg	6895	M-0079-PNK-03-300x225.jpg	/api/media/file/M-0079-PNK-03-500x500.jpg	500	500	image/jpeg	22920	M-0079-PNK-03-500x500.jpg	/api/media/file/M-0079-PNK-03-600x450.jpg	600	450	image/jpeg	20273	M-0079-PNK-03-600x450.jpg	/api/media/file/M-0079-PNK-03-900x675.jpg	900	675	image/jpeg	39097	M-0079-PNK-03-900x675.jpg	/api/media/file/M-0079-PNK-03-1400x1051.jpg	1400	1051	image/jpeg	78263	M-0079-PNK-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0079-PNK-03-1200x630.jpg	1200	630	image/jpeg	53705	M-0079-PNK-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0079-PNK-03.jpg
+911	Handmade Ceramic Mug - Pink & White	\N	\N	2026-11-30 03:19:49.377+00	2026-11-30 03:19:46.694+00	/api/media/file/M-0079-PNK-02.jpg	\N	M-0079-PNK-02.jpg	image/jpeg	407204	1820	1366	50	50	/api/media/file/M-0079-PNK-02-300x225.jpg	300	225	image/jpeg	4950	M-0079-PNK-02-300x225.jpg	/api/media/file/M-0079-PNK-02-500x500.jpg	500	500	image/jpeg	17628	M-0079-PNK-02-500x500.jpg	/api/media/file/M-0079-PNK-02-600x450.jpg	600	450	image/jpeg	15257	M-0079-PNK-02-600x450.jpg	/api/media/file/M-0079-PNK-02-900x675.jpg	900	675	image/jpeg	29955	M-0079-PNK-02-900x675.jpg	/api/media/file/M-0079-PNK-02-1400x1051.jpg	1400	1051	image/jpeg	60912	M-0079-PNK-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0079-PNK-02-1200x630.jpg	1200	630	image/jpeg	39034	M-0079-PNK-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0079-PNK-02.jpg
+913	Handmade Ceramic Mug - Pink & White	\N	\N	2026-11-30 03:19:50.396+00	2026-11-30 03:19:47.978+00	/api/media/file/M-0079-PNK-04.jpg	\N	M-0079-PNK-04.jpg	image/jpeg	492327	1820	1366	50	50	/api/media/file/M-0079-PNK-04-300x225.jpg	300	225	image/jpeg	6262	M-0079-PNK-04-300x225.jpg	/api/media/file/M-0079-PNK-04-500x500.jpg	500	500	image/jpeg	20912	M-0079-PNK-04-500x500.jpg	/api/media/file/M-0079-PNK-04-600x450.jpg	600	450	image/jpeg	18329	M-0079-PNK-04-600x450.jpg	/api/media/file/M-0079-PNK-04-900x675.jpg	900	675	image/jpeg	34473	M-0079-PNK-04-900x675.jpg	/api/media/file/M-0079-PNK-04-1400x1051.jpg	1400	1051	image/jpeg	67703	M-0079-PNK-04-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0079-PNK-04-1200x630.jpg	1200	630	image/jpeg	45521	M-0079-PNK-04-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0079-PNK-04.jpg
+914	Handmade Ceramic Mug - Pink & White	\N	\N	2026-11-30 03:19:51.518+00	2026-11-30 03:19:48.755+00	/api/media/file/M-0079-PNK-thumb.jpg	\N	M-0079-PNK-thumb.jpg	image/jpeg	89573	400	400	50	50	/api/media/file/M-0079-PNK-thumb-300x300.jpg	300	300	image/jpeg	7378	M-0079-PNK-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0079-PNK-thumb.jpg
+915	Stoneware Mug - Green & White	\N	\N	2026-11-30 03:37:51.148+00	2026-11-30 03:37:48.985+00	/api/media/file/M-0080-GRN-01.jpg	\N	M-0080-GRN-01.jpg	image/jpeg	626773	1820	1366	50	50	/api/media/file/M-0080-GRN-01-300x225.jpg	300	225	image/jpeg	7515	M-0080-GRN-01-300x225.jpg	/api/media/file/M-0080-GRN-01-500x500.jpg	500	500	image/jpeg	27675	M-0080-GRN-01-500x500.jpg	/api/media/file/M-0080-GRN-01-600x450.jpg	600	450	image/jpeg	23898	M-0080-GRN-01-600x450.jpg	/api/media/file/M-0080-GRN-01-900x675.jpg	900	675	image/jpeg	47548	M-0080-GRN-01-900x675.jpg	/api/media/file/M-0080-GRN-01-1400x1051.jpg	1400	1051	image/jpeg	98792	M-0080-GRN-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0080-GRN-01-1200x630.jpg	1200	630	image/jpeg	65173	M-0080-GRN-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0080-GRN-01.jpg
+916	Stoneware Mug - Green & White	\N	\N	2026-11-30 03:37:52.62+00	2026-11-30 03:37:49.8+00	/api/media/file/M-0080-GRN-02.jpg	\N	M-0080-GRN-02.jpg	image/jpeg	531539	1820	1366	50	50	/api/media/file/M-0080-GRN-02-300x225.jpg	300	225	image/jpeg	6399	M-0080-GRN-02-300x225.jpg	/api/media/file/M-0080-GRN-02-500x500.jpg	500	500	image/jpeg	23945	M-0080-GRN-02-500x500.jpg	/api/media/file/M-0080-GRN-02-600x450.jpg	600	450	image/jpeg	20650	M-0080-GRN-02-600x450.jpg	/api/media/file/M-0080-GRN-02-900x675.jpg	900	675	image/jpeg	41072	M-0080-GRN-02-900x675.jpg	/api/media/file/M-0080-GRN-02-1400x1051.jpg	1400	1051	image/jpeg	85411	M-0080-GRN-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0080-GRN-02-1200x630.jpg	1200	630	image/jpeg	57064	M-0080-GRN-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0080-GRN-02.jpg
+917	Stoneware Mug - Green & White	\N	\N	2026-11-30 03:37:54.182+00	2026-11-30 03:37:50.021+00	/api/media/file/M-0080-GRN-03.jpg	\N	M-0080-GRN-03.jpg	image/jpeg	731141	1820	1366	50	50	/api/media/file/M-0080-GRN-03-300x225.jpg	300	225	image/jpeg	8775	M-0080-GRN-03-300x225.jpg	/api/media/file/M-0080-GRN-03-500x500.jpg	500	500	image/jpeg	29821	M-0080-GRN-03-500x500.jpg	/api/media/file/M-0080-GRN-03-600x450.jpg	600	450	image/jpeg	26767	M-0080-GRN-03-600x450.jpg	/api/media/file/M-0080-GRN-03-900x675.jpg	900	675	image/jpeg	52319	M-0080-GRN-03-900x675.jpg	/api/media/file/M-0080-GRN-03-1400x1051.jpg	1400	1051	image/jpeg	108747	M-0080-GRN-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0080-GRN-03-1200x630.jpg	1200	630	image/jpeg	70676	M-0080-GRN-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0080-GRN-03.jpg
+918	Stoneware Mug - Green & White	\N	\N	2026-11-30 03:37:55.725+00	2026-11-30 03:37:50.388+00	/api/media/file/M-0080-GRN-04.jpg	\N	M-0080-GRN-04.jpg	image/jpeg	704795	1820	1366	50	50	/api/media/file/M-0080-GRN-04-300x225.jpg	300	225	image/jpeg	8981	M-0080-GRN-04-300x225.jpg	/api/media/file/M-0080-GRN-04-500x500.jpg	500	500	image/jpeg	30025	M-0080-GRN-04-500x500.jpg	/api/media/file/M-0080-GRN-04-600x450.jpg	600	450	image/jpeg	26268	M-0080-GRN-04-600x450.jpg	/api/media/file/M-0080-GRN-04-900x675.jpg	900	675	image/jpeg	50765	M-0080-GRN-04-900x675.jpg	/api/media/file/M-0080-GRN-04-1400x1051.jpg	1400	1051	image/jpeg	104718	M-0080-GRN-04-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0080-GRN-04-1200x630.jpg	1200	630	image/jpeg	69668	M-0080-GRN-04-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0080-GRN-04.jpg
+919	Stoneware Mug - Green & White	\N	\N	2026-11-30 03:37:56.869+00	2026-11-30 03:37:50.679+00	/api/media/file/M-0080-GRN-thumb.jpg	\N	M-0080-GRN-thumb.jpg	image/jpeg	103053	400	400	50	50	/api/media/file/M-0080-GRN-thumb-300x300.jpg	300	300	image/jpeg	9337	M-0080-GRN-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0080-GRN-thumb.jpg
+922	Carved Ceramic Vase - Purple glaze over terracota slip	\N	\N	2026-11-30 03:46:42.384+00	2026-11-30 03:46:39.799+00	/api/media/file/V-0001-PUR-03.jpg	\N	V-0001-PUR-03.jpg	image/jpeg	853233	1820	1366	50	50	/api/media/file/V-0001-PUR-03-300x225.jpg	300	225	image/jpeg	8483	V-0001-PUR-03-300x225.jpg	/api/media/file/V-0001-PUR-03-500x500.jpg	500	500	image/jpeg	29755	V-0001-PUR-03-500x500.jpg	/api/media/file/V-0001-PUR-03-600x450.jpg	600	450	image/jpeg	26976	V-0001-PUR-03-600x450.jpg	/api/media/file/V-0001-PUR-03-900x675.jpg	900	675	image/jpeg	55006	V-0001-PUR-03-900x675.jpg	/api/media/file/V-0001-PUR-03-1400x1051.jpg	1400	1051	image/jpeg	120390	V-0001-PUR-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/V-0001-PUR-03-1200x630.jpg	1200	630	image/jpeg	78191	V-0001-PUR-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/V-0001-PUR-03.jpg
+920	Carved Ceramic Vase - Purple glaze over terracota slip	\N	\N	2026-11-30 03:46:43.156+00	2026-11-30 03:46:38.64+00	/api/media/file/V-0001-PUR-01.jpg	\N	V-0001-PUR-01.jpg	image/jpeg	437995	1820	1366	50	50	/api/media/file/V-0001-PUR-01-300x225.jpg	300	225	image/jpeg	5105	V-0001-PUR-01-300x225.jpg	/api/media/file/V-0001-PUR-01-500x500.jpg	500	500	image/jpeg	18202	V-0001-PUR-01-500x500.jpg	/api/media/file/V-0001-PUR-01-600x450.jpg	600	450	image/jpeg	15838	V-0001-PUR-01-600x450.jpg	/api/media/file/V-0001-PUR-01-900x675.jpg	900	675	image/jpeg	31794	V-0001-PUR-01-900x675.jpg	/api/media/file/V-0001-PUR-01-1400x1051.jpg	1400	1051	image/jpeg	67856	V-0001-PUR-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/V-0001-PUR-01-1200x630.jpg	1200	630	image/jpeg	41914	V-0001-PUR-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/V-0001-PUR-01.jpg
+923	Carved Ceramic Vase - Purple glaze over terracota slip	\N	\N	2026-11-30 03:46:43.516+00	2026-11-30 03:46:40.115+00	/api/media/file/V-0001-PUR-thumb.jpg	\N	V-0001-PUR-thumb.jpg	image/jpeg	94647	400	400	50	50	/api/media/file/V-0001-PUR-thumb-300x300.jpg	300	300	image/jpeg	7814	V-0001-PUR-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/V-0001-PUR-thumb.jpg
+921	Carved Ceramic Vase - Purple glaze over terracota slip	\N	\N	2026-11-30 03:46:45.011+00	2026-11-30 03:46:39.368+00	/api/media/file/V-0001-PUR-02.jpg	\N	V-0001-PUR-02.jpg	image/jpeg	765580	1820	1366	50	50	/api/media/file/V-0001-PUR-02-300x225.jpg	300	225	image/jpeg	9653	V-0001-PUR-02-300x225.jpg	/api/media/file/V-0001-PUR-02-500x500.jpg	500	500	image/jpeg	33488	V-0001-PUR-02-500x500.jpg	/api/media/file/V-0001-PUR-02-600x450.jpg	600	450	image/jpeg	29060	V-0001-PUR-02-600x450.jpg	/api/media/file/V-0001-PUR-02-900x675.jpg	900	675	image/jpeg	56610	V-0001-PUR-02-900x675.jpg	/api/media/file/V-0001-PUR-02-1400x1051.jpg	1400	1051	image/jpeg	116672	V-0001-PUR-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/V-0001-PUR-02-1200x630.jpg	1200	630	image/jpeg	78310	V-0001-PUR-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/V-0001-PUR-02.jpg
+929	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:20.932+00	2026-11-30 04:36:19.202+00	/api/media/file/M-0081-PUR-01.jpg	\N	M-0081-PUR-01.jpg	image/jpeg	731748	1820	1366	50	50	/api/media/file/M-0081-PUR-01-300x225.jpg	300	225	image/jpeg	7581	M-0081-PUR-01-300x225.jpg	/api/media/file/M-0081-PUR-01-500x500.jpg	500	500	image/jpeg	27535	M-0081-PUR-01-500x500.jpg	/api/media/file/M-0081-PUR-01-600x450.jpg	600	450	image/jpeg	23697	M-0081-PUR-01-600x450.jpg	/api/media/file/M-0081-PUR-01-900x675.jpg	900	675	image/jpeg	48582	M-0081-PUR-01-900x675.jpg	/api/media/file/M-0081-PUR-01-1400x1051.jpg	1400	1051	image/jpeg	105815	M-0081-PUR-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0081-PUR-01-1200x630.jpg	1200	630	image/jpeg	65653	M-0081-PUR-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0081-PUR-01.jpg
+930	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:22.979+00	2026-11-30 04:36:19.749+00	/api/media/file/M-0081-PUR-02.jpg	\N	M-0081-PUR-02.jpg	image/jpeg	657236	1820	1366	50	50	/api/media/file/M-0081-PUR-02-300x225.jpg	300	225	image/jpeg	6609	M-0081-PUR-02-300x225.jpg	/api/media/file/M-0081-PUR-02-500x500.jpg	500	500	image/jpeg	23767	M-0081-PUR-02-500x500.jpg	/api/media/file/M-0081-PUR-02-600x450.jpg	600	450	image/jpeg	20627	M-0081-PUR-02-600x450.jpg	/api/media/file/M-0081-PUR-02-900x675.jpg	900	675	image/jpeg	42205	M-0081-PUR-02-900x675.jpg	/api/media/file/M-0081-PUR-02-1400x1051.jpg	1400	1051	image/jpeg	92319	M-0081-PUR-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0081-PUR-02-1200x630.jpg	1200	630	image/jpeg	55584	M-0081-PUR-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0081-PUR-02.jpg
+931	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:24.484+00	2026-11-30 04:36:20.077+00	/api/media/file/M-0081-PUR-03.jpg	\N	M-0081-PUR-03.jpg	image/jpeg	806271	1820	1366	50	50	/api/media/file/M-0081-PUR-03-300x225.jpg	300	225	image/jpeg	8948	M-0081-PUR-03-300x225.jpg	/api/media/file/M-0081-PUR-03-500x500.jpg	500	500	image/jpeg	30216	M-0081-PUR-03-500x500.jpg	/api/media/file/M-0081-PUR-03-600x450.jpg	600	450	image/jpeg	27054	M-0081-PUR-03-600x450.jpg	/api/media/file/M-0081-PUR-03-900x675.jpg	900	675	image/jpeg	54296	M-0081-PUR-03-900x675.jpg	/api/media/file/M-0081-PUR-03-1400x1051.jpg	1400	1051	image/jpeg	115285	M-0081-PUR-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0081-PUR-03-1200x630.jpg	1200	630	image/jpeg	76656	M-0081-PUR-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0081-PUR-03.jpg
+932	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:25.943+00	2026-11-30 04:36:20.495+00	/api/media/file/M-0081-PUR-04.jpg	\N	M-0081-PUR-04.jpg	image/jpeg	885437	1820	1366	50	50	/api/media/file/M-0081-PUR-04-300x225.jpg	300	225	image/jpeg	9525	M-0081-PUR-04-300x225.jpg	/api/media/file/M-0081-PUR-04-500x500.jpg	500	500	image/jpeg	33740	M-0081-PUR-04-500x500.jpg	/api/media/file/M-0081-PUR-04-600x450.jpg	600	450	image/jpeg	29434	M-0081-PUR-04-600x450.jpg	/api/media/file/M-0081-PUR-04-900x675.jpg	900	675	image/jpeg	58942	M-0081-PUR-04-900x675.jpg	/api/media/file/M-0081-PUR-04-1400x1051.jpg	1400	1051	image/jpeg	126256	M-0081-PUR-04-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0081-PUR-04-1200x630.jpg	1200	630	image/jpeg	81890	M-0081-PUR-04-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0081-PUR-04.jpg
+933	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:27.026+00	2026-11-30 04:36:20.798+00	/api/media/file/M-0081-PUR-thumb.jpg	\N	M-0081-PUR-thumb.jpg	image/jpeg	133829	400	400	50	50	/api/media/file/M-0081-PUR-thumb-300x300.jpg	300	300	image/jpeg	10201	M-0081-PUR-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0081-PUR-thumb.jpg
+934	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:28.686+00	2026-11-30 04:36:21.34+00	/api/media/file/M-0082-PUR-01.jpg	\N	M-0082-PUR-01.jpg	image/jpeg	709754	1820	1366	50	50	/api/media/file/M-0082-PUR-01-300x225.jpg	300	225	image/jpeg	7710	M-0082-PUR-01-300x225.jpg	/api/media/file/M-0082-PUR-01-500x500.jpg	500	500	image/jpeg	28770	M-0082-PUR-01-500x500.jpg	/api/media/file/M-0082-PUR-01-600x450.jpg	600	450	image/jpeg	24601	M-0082-PUR-01-600x450.jpg	/api/media/file/M-0082-PUR-01-900x675.jpg	900	675	image/jpeg	49966	M-0082-PUR-01-900x675.jpg	/api/media/file/M-0082-PUR-01-1400x1051.jpg	1400	1051	image/jpeg	107778	M-0082-PUR-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0082-PUR-01-1200x630.jpg	1200	630	image/jpeg	71224	M-0082-PUR-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0082-PUR-01.jpg
+935	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:30.096+00	2026-11-30 04:36:21.873+00	/api/media/file/M-0082-PUR-02.jpg	\N	M-0082-PUR-02.jpg	image/jpeg	588780	1820	1366	50	50	/api/media/file/M-0082-PUR-02-300x225.jpg	300	225	image/jpeg	6083	M-0082-PUR-02-300x225.jpg	/api/media/file/M-0082-PUR-02-500x500.jpg	500	500	image/jpeg	22345	M-0082-PUR-02-500x500.jpg	/api/media/file/M-0082-PUR-02-600x450.jpg	600	450	image/jpeg	19139	M-0082-PUR-02-600x450.jpg	/api/media/file/M-0082-PUR-02-900x675.jpg	900	675	image/jpeg	39198	M-0082-PUR-02-900x675.jpg	/api/media/file/M-0082-PUR-02-1400x1051.jpg	1400	1051	image/jpeg	85813	M-0082-PUR-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0082-PUR-02-1200x630.jpg	1200	630	image/jpeg	55093	M-0082-PUR-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0082-PUR-02.jpg
+936	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:31.593+00	2026-11-30 04:36:22.451+00	/api/media/file/M-0082-PUR-03.jpg	\N	M-0082-PUR-03.jpg	image/jpeg	823763	1820	1366	50	50	/api/media/file/M-0082-PUR-03-300x225.jpg	300	225	image/jpeg	9231	M-0082-PUR-03-300x225.jpg	/api/media/file/M-0082-PUR-03-500x500.jpg	500	500	image/jpeg	31675	M-0082-PUR-03-500x500.jpg	/api/media/file/M-0082-PUR-03-600x450.jpg	600	450	image/jpeg	28549	M-0082-PUR-03-600x450.jpg	/api/media/file/M-0082-PUR-03-900x675.jpg	900	675	image/jpeg	56812	M-0082-PUR-03-900x675.jpg	/api/media/file/M-0082-PUR-03-1400x1051.jpg	1400	1051	image/jpeg	119366	M-0082-PUR-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0082-PUR-03-1200x630.jpg	1200	630	image/jpeg	79706	M-0082-PUR-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0082-PUR-03.jpg
+937	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:33.112+00	2026-11-30 04:36:23.06+00	/api/media/file/M-0082-PUR-04.jpg	\N	M-0082-PUR-04.jpg	image/jpeg	842828	1820	1366	50	50	/api/media/file/M-0082-PUR-04-300x225.jpg	300	225	image/jpeg	8990	M-0082-PUR-04-300x225.jpg	/api/media/file/M-0082-PUR-04-500x500.jpg	500	500	image/jpeg	32972	M-0082-PUR-04-500x500.jpg	/api/media/file/M-0082-PUR-04-600x450.jpg	600	450	image/jpeg	28256	M-0082-PUR-04-600x450.jpg	/api/media/file/M-0082-PUR-04-900x675.jpg	900	675	image/jpeg	57237	M-0082-PUR-04-900x675.jpg	/api/media/file/M-0082-PUR-04-1400x1051.jpg	1400	1051	image/jpeg	123312	M-0082-PUR-04-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0082-PUR-04-1200x630.jpg	1200	630	image/jpeg	80871	M-0082-PUR-04-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0082-PUR-04.jpg
+938	Ceramic Mug - Purple over Terracotta Slip	\N	\N	2026-11-30 04:36:34.192+00	2026-11-30 04:36:23.418+00	/api/media/file/M-0082-PUR-thumb.jpg	\N	M-0082-PUR-thumb.jpg	image/jpeg	129251	400	400	50	50	/api/media/file/M-0082-PUR-thumb-300x300.jpg	300	300	image/jpeg	10509	M-0082-PUR-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0082-PUR-thumb.jpg
+939	Stoneware Mug - Glacial Blue	\N	\N	2026-11-30 04:46:31.573+00	2026-11-30 04:46:29.755+00	/api/media/file/M-0083-PUR-01.jpg	\N	M-0083-PUR-01.jpg	image/jpeg	635579	1820	1366	50	50	/api/media/file/M-0083-PUR-01-300x225.jpg	300	225	image/jpeg	7203	M-0083-PUR-01-300x225.jpg	/api/media/file/M-0083-PUR-01-500x500.jpg	500	500	image/jpeg	26753	M-0083-PUR-01-500x500.jpg	/api/media/file/M-0083-PUR-01-600x450.jpg	600	450	image/jpeg	23028	M-0083-PUR-01-600x450.jpg	/api/media/file/M-0083-PUR-01-900x675.jpg	900	675	image/jpeg	47123	M-0083-PUR-01-900x675.jpg	/api/media/file/M-0083-PUR-01-1400x1051.jpg	1400	1051	image/jpeg	100143	M-0083-PUR-01-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0083-PUR-01-1200x630.jpg	1200	630	image/jpeg	64284	M-0083-PUR-01-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0083-PUR-01.jpg
+940	Stoneware Mug - Glacial Blue	\N	\N	2026-11-30 04:46:33.226+00	2026-11-30 04:46:30.338+00	/api/media/file/M-0083-PUR-02.jpg	\N	M-0083-PUR-02.jpg	image/jpeg	547401	1820	1366	50	50	/api/media/file/M-0083-PUR-02-300x225.jpg	300	225	image/jpeg	6273	M-0083-PUR-02-300x225.jpg	/api/media/file/M-0083-PUR-02-500x500.jpg	500	500	image/jpeg	23065	M-0083-PUR-02-500x500.jpg	/api/media/file/M-0083-PUR-02-600x450.jpg	600	450	image/jpeg	19880	M-0083-PUR-02-600x450.jpg	/api/media/file/M-0083-PUR-02-900x675.jpg	900	675	image/jpeg	40438	M-0083-PUR-02-900x675.jpg	/api/media/file/M-0083-PUR-02-1400x1051.jpg	1400	1051	image/jpeg	86718	M-0083-PUR-02-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0083-PUR-02-1200x630.jpg	1200	630	image/jpeg	53847	M-0083-PUR-02-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0083-PUR-02.jpg
+941	Stoneware Mug - Glacial Blue	\N	\N	2026-11-30 04:46:32.398+00	2026-11-30 04:46:30.683+00	/api/media/file/M-0083-PUR-03.jpg	\N	M-0083-PUR-03.jpg	image/jpeg	658927	1820	1366	50	50	/api/media/file/M-0083-PUR-03-300x225.jpg	300	225	image/jpeg	8352	M-0083-PUR-03-300x225.jpg	/api/media/file/M-0083-PUR-03-500x500.jpg	500	500	image/jpeg	27232	M-0083-PUR-03-500x500.jpg	/api/media/file/M-0083-PUR-03-600x450.jpg	600	450	image/jpeg	24736	M-0083-PUR-03-600x450.jpg	/api/media/file/M-0083-PUR-03-900x675.jpg	900	675	image/jpeg	48487	M-0083-PUR-03-900x675.jpg	/api/media/file/M-0083-PUR-03-1400x1051.jpg	1400	1051	image/jpeg	100622	M-0083-PUR-03-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0083-PUR-03-1200x630.jpg	1200	630	image/jpeg	67547	M-0083-PUR-03-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0083-PUR-03.jpg
+942	Stoneware Mug - Glacial Blue	\N	\N	2026-11-30 04:46:34.318+00	2026-11-30 04:46:31.097+00	/api/media/file/M-0083-PUR-04.jpg	\N	M-0083-PUR-04.jpg	image/jpeg	740071	1820	1366	50	50	/api/media/file/M-0083-PUR-04-300x225.jpg	300	225	image/jpeg	8893	M-0083-PUR-04-300x225.jpg	/api/media/file/M-0083-PUR-04-500x500.jpg	500	500	image/jpeg	31960	M-0083-PUR-04-500x500.jpg	/api/media/file/M-0083-PUR-04-600x450.jpg	600	450	image/jpeg	27485	M-0083-PUR-04-600x450.jpg	/api/media/file/M-0083-PUR-04-900x675.jpg	900	675	image/jpeg	55132	M-0083-PUR-04-900x675.jpg	/api/media/file/M-0083-PUR-04-1400x1051.jpg	1400	1051	image/jpeg	116082	M-0083-PUR-04-1400x1051.jpg	\N	\N	\N	\N	\N	\N	/api/media/file/M-0083-PUR-04-1200x630.jpg	1200	630	image/jpeg	76641	M-0083-PUR-04-1200x630.jpg	https://ik.imagekit.io/raygun/redletterclay/M-0083-PUR-04.jpg
+943	Stoneware Mug - Glacial Blue	\N	\N	2026-11-30 04:46:35.394+00	2026-11-30 04:46:31.478+00	/api/media/file/M-0083-PUR-thumb.jpg	\N	M-0083-PUR-thumb.jpg	image/jpeg	106801	400	400	50	50	/api/media/file/M-0083-PUR-thumb-300x300.jpg	300	300	image/jpeg	10339	M-0083-PUR-thumb-300x300.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	https://ik.imagekit.io/raygun/redletterclay/M-0083-PUR-thumb.jpg
 \.
 
 
@@ -5419,22 +5600,6 @@ COPY public.payload_kv (id, key, data) FROM stdin;
 
 
 --
--- Data for Name: payload_locked_documents; Type: TABLE DATA; Schema: public; Owner: -
---
-
-COPY public.payload_locked_documents (id, global_slug, updated_at, created_at) FROM stdin;
-\.
-
-
---
--- Data for Name: payload_locked_documents_rels; Type: TABLE DATA; Schema: public; Owner: -
---
-
-COPY public.payload_locked_documents_rels (id, "order", parent_id, path, pages_id, posts_id, media_id, categories_id, users_id, redirects_id, forms_id, form_submissions_id, search_id, payload_folders_id, products_id, events_id) FROM stdin;
-\.
-
-
---
 -- Data for Name: payload_migrations; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -5449,339 +5614,24 @@ COPY public.payload_migrations (id, name, batch, updated_at, created_at) FROM st
 9	20260318_161820	1	2026-03-20 04:23:22.711+00	2026-03-20 04:23:22.711+00
 10	20260320_033436	1	2026-03-20 04:23:22.711+00	2026-03-20 04:23:22.711+00
 11	20260513_products_thumb_array	7	2026-05-14 00:04:04.985+00	2026-05-14 00:04:04.984+00
-1	dev	-1	2026-11-19 18:01:55.785+00	2026-03-16 16:07:06.694+00
 12	20260526_163601	8	2026-05-26 16:42:42.781+00	2026-05-26 16:42:42.781+00
 13	20260526_170229	9	2026-05-26 17:02:48.565+00	2026-05-26 17:02:48.565+00
 14	20260601_220009	10	2026-06-01 22:04:41.959+00	2026-06-01 22:04:41.959+00
 15	20260601_221724	11	2026-06-01 22:18:16.436+00	2026-06-01 22:18:16.435+00
 16	20260602_021903	12	2026-06-02 02:19:36.4+00	2026-06-02 02:19:36.4+00
-\.
-
-
---
--- Data for Name: payload_preferences; Type: TABLE DATA; Schema: public; Owner: -
---
-
-COPY public.payload_preferences (id, key, value, updated_at, created_at) FROM stdin;
-99	collection-products-3	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-11 14:24:23.652+00	2026-05-11 14:24:23.653+00
-102	collection-products-29	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-11 14:28:33.635+00	2026-05-11 14:28:33.636+00
-2	collection-pages	{"limit": 10}	2026-03-16 17:13:14.133+00	2026-03-16 17:10:36.269+00
-111	collection-products-91	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-13 03:06:58.821+00	2026-10-12 21:09:43.67+00
-148	collection-products-135	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-30 01:18:45.844+00	2026-10-30 01:18:45.845+00
-133	collection-products-120	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 16:22:33.077+00	2026-10-15 01:19:14.623+00
-5	global-stockists	{"editViewType": "default"}	2026-03-16 17:16:02.967+00	2026-03-16 17:16:02.969+00
-6	global-announcement	{"editViewType": "default"}	2026-03-16 17:16:07.07+00	2026-03-16 17:16:07.071+00
-7	global-links	{"editViewType": "default"}	2026-03-16 17:16:09.792+00	2026-03-16 17:16:09.793+00
-137	collection-products-117	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 16:25:58.246+00	2026-10-15 16:25:58.247+00
-9	global-header	{"editViewType": "default"}	2026-03-16 17:16:22.252+00	2026-03-16 17:16:22.254+00
-10	global-footer	{"editViewType": "default"}	2026-03-16 17:16:24.879+00	2026-03-16 17:16:24.88+00
-11	collection-redirects	{}	2026-03-16 17:16:30.831+00	2026-03-16 17:16:30.831+00
-96	collection-products-2	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-11-06 02:22:25.614+00	2026-05-11 13:58:04.018+00
-51	collection-products-68	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-21 03:17:13.326+00	2026-03-21 01:53:41.481+00
-28	collection-products-8	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 00:35:34.752+00	2026-03-19 00:35:34.753+00
-78	collection-products-1	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-05-12 16:37:20.428+00	2026-05-08 19:47:29.669+00
-12	collection-media	{"limit": 100, "editViewType": "default"}	2026-05-14 02:01:55.771+00	2026-03-16 17:20:25.569+00
-57	collection-products-73	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-14 02:59:07.326+00	2026-04-09 03:14:13.852+00
-53	collection-products-70	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-22 02:40:08.361+00	2026-03-21 02:24:53.59+00
-14	collection-users	{}	2026-03-16 17:21:21.413+00	2026-03-16 17:21:21.413+00
-15	browse-by-folder	{}	2026-03-16 17:21:44.903+00	2026-03-16 17:21:44.903+00
-3	collection-posts	{"limit": 10, "editViewType": "default"}	2026-03-16 18:17:09.442+00	2026-03-16 17:13:52.931+00
-20	collection-products-53	{"fields": {"_index-1": {"tabIndex": 1}, "_index-1-0-1": {"tabIndex": 0}, "featuredImage": {"collapsed": []}}}	2026-05-14 16:48:55.066+00	2026-03-18 16:38:27.529+00
-8	global-newsletter	{"fields": {"issues": {"collapsed": ["69b839aa6d92c3003142e83b", "69b839aa6d92c3003142e83c", "69b839aa6d92c3003142e83d", "69b839aa6d92c3003142e83e", "69b839aa6d92c3003142e83f"]}}, "editViewType": "default"}	2026-03-16 18:20:44.082+00	2026-03-16 17:16:11.257+00
-16	collection-forms	{}	2026-03-16 18:20:49.345+00	2026-03-16 18:20:49.345+00
-60	collection-products-76	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-05 21:51:49.842+00	2026-04-09 04:05:51.818+00
-34	collection-products-64	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 02:27:45.238+00	2026-03-19 02:20:41.213+00
-13	collection-categories	{"limit": 10}	2026-03-16 23:51:17.919+00	2026-03-16 17:21:19.723+00
-104	global-hero-images	{"editViewType": "default"}	2026-05-14 20:10:28.95+00	2026-05-14 20:10:28.969+00
-69	collection-products-84	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 01:12:24.395+00	2026-05-02 01:51:51.858+00
-52	collection-products-69	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 0}}}	2026-10-27 01:17:25.108+00	2026-03-21 02:08:27.468+00
-64	collection-products-80	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 15:22:28.293+00	2026-04-09 04:39:08.126+00
-30	collection-products-60	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 16:12:02.358+00	2026-03-19 01:20:03.815+00
-19	global-faq	{"editViewType": "default"}	2026-03-17 20:18:36.242+00	2026-03-17 20:18:36.246+00
-36	collection-products-66	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-05-08 16:46:09.582+00	2026-03-19 02:44:07.716+00
-17	nav	{"groups": {"Globals": {"open": true}}}	2026-05-15 14:35:28.541+00	2026-03-17 16:35:48.643+00
-42	collection-products-15	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 04:19:56.213+00	2026-03-19 04:19:56.214+00
-32	collection-products-63	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-03-19 04:23:25.8+00	2026-03-19 01:47:55.474+00
-44	collection-products-35	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 04:26:27.506+00	2026-03-19 04:26:27.507+00
-46	collection-products-27	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 04:28:00.428+00	2026-03-19 04:28:00.429+00
-49	collection-products-19	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 04:32:52.782+00	2026-03-19 04:32:52.783+00
-105	collection-search	{}	2026-05-21 15:34:09.509+00	2026-05-21 15:34:09.508+00
-4	collection-events	{"sort": "-startDate", "limit": 25, "editViewType": "default"}	2026-03-19 14:30:07.934+00	2026-03-16 17:14:19.057+00
-55	collection-products-72	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 19:32:41.009+00	2026-03-21 03:09:47.426+00
-81	collection-products-11	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 20:01:26.82+00	2026-05-08 20:01:26.821+00
-107	collection-form-submissions	{}	2026-05-26 20:32:07.193+00	2026-05-26 20:32:07.193+00
-67	global-collection-title	{"editViewType": "default"}	2026-04-10 15:44:45.918+00	2026-04-10 15:44:45.923+00
-40	collection-products-32	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-29 03:58:23.792+00	2026-03-19 04:17:10.312+00
-62	collection-products-78	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-04-11 02:31:38.979+00	2026-04-09 04:19:52.777+00
-84	collection-products-21	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-09 03:10:21.599+00	2026-05-09 03:10:21.601+00
-87	collection-products-42	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-10 17:59:00.378+00	2026-05-10 17:59:00.38+00
-24	collection-products-47	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-11 13:09:50.43+00	2026-03-18 21:39:51.456+00
-93	collection-products-28	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-11 13:22:27.307+00	2026-05-11 13:22:27.308+00
-108	global-events-carousel-images	{"editViewType": "default"}	2026-06-01 22:13:32.163+00	2026-06-01 22:13:32.165+00
-110	global-statement-carousel	{"editViewType": "default"}	2026-08-07 15:37:17.303+00	2026-08-07 15:37:17.305+00
-21	collection-products-48	{"fields": {"_index-1": {"tabIndex": 1}, "_index-1-0-1": {"tabIndex": 0}}}	2026-05-11 14:13:54.079+00	2026-03-18 18:37:16.858+00
-38	collection-products-17	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-08-28 17:30:54.903+00	2026-03-19 04:04:22.35+00
-90	collection-products-14	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-08-28 17:31:07.759+00	2026-05-11 13:08:48.351+00
-75	collection-products-90	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-08-30 15:06:20.32+00	2026-05-02 03:17:56.53+00
-54	collection-products-71	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-21 03:14:09.581+00	2026-03-21 02:42:14.187+00
-68	collection-products-83	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-05-02 01:46:13.978+00	2026-04-11 02:38:31.802+00
-134	collection-products-119	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 01:20:42.779+00	2026-10-15 01:20:42.78+00
-94	collection-products-38	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 0}}}	2026-10-13 00:19:36.793+00	2026-05-11 13:41:17.01+00
-103	collection-products-34	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-12 14:21:45.855+00	2026-05-12 14:21:45.856+00
-37	collection-products-67	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-05-12 16:27:05.563+00	2026-03-19 03:06:08.217+00
-61	collection-products-77	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-05-12 16:35:35.011+00	2026-04-09 04:13:31.139+00
-56	collection-products-18	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-05-12 16:36:27.352+00	2026-03-22 02:37:43.154+00
-25	collection-products-57	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-14 03:20:14.72+00	2026-03-19 00:07:46.991+00
-106	global-store-settings	{"editViewType": "default"}	2026-05-21 15:38:53.543+00	2026-05-21 15:38:53.545+00
-22	collection-products-33	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 0}}}	2026-10-13 01:35:08.966+00	2026-03-18 19:17:27.956+00
-112	collection-products-92	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-13 03:07:55.917+00	2026-10-12 21:34:22.531+00
-27	collection-products-51	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 01:06:53.348+00	2026-03-19 00:25:03.125+00
-58	collection-products-74	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 2}}}	2026-10-14 01:57:31.81+00	2026-04-09 03:29:58.739+00
-63	collection-products-79	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 15:26:24.551+00	2026-04-09 04:32:45.182+00
-73	collection-products-88	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-10-14 02:11:57.34+00	2026-05-02 02:34:12.273+00
-116	collection-products-98	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-16 16:20:41.004+00	2026-10-13 00:23:09.788+00
-33	collection-products-61	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 19:33:52.864+00	2026-03-19 01:56:30.706+00
-35	collection-products-65	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 02:36:05.765+00	2026-03-19 02:36:05.766+00
-122	collection-products-103	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-16 16:22:08.026+00	2026-10-14 00:40:25.416+00
-29	collection-products-59	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 19:38:26.749+00	2026-03-19 00:52:08.202+00
-76	collection-products-46	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 19:40:25.345+00	2026-05-08 19:40:25.346+00
-141	collection-products-114	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-17 00:52:57.783+00	2026-10-17 00:52:57.784+00
-39	collection-products-39	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 04:16:23.536+00	2026-03-19 04:16:23.537+00
-131	collection-products-113	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-17 01:28:13.598+00	2026-10-14 16:59:31.264+00
-45	collection-products-36	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 04:27:04.81+00	2026-03-19 04:27:04.811+00
-47	collection-products-30	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 04:29:13.308+00	2026-03-19 04:29:13.309+00
-50	collection-products-20	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-03-19 04:34:17.962+00	2026-03-19 04:34:17.963+00
-79	collection-products-43	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 19:59:31.764+00	2026-05-08 19:59:31.765+00
-82	collection-products-12	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 20:02:16.612+00	2026-05-08 20:02:16.613+00
-59	collection-products-75	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-09 01:24:30.753+00	2026-04-09 03:36:27.141+00
-145	collection-products-131	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-27 02:05:16.015+00	2026-10-27 02:05:16.016+00
-139	collection-products-121	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-30 00:50:33.325+00	2026-10-15 23:14:26.732+00
-147	collection-products-133	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-30 00:54:45.259+00	2026-10-30 00:54:45.259+00
-41	collection-products-24	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-29 03:59:36.564+00	2026-03-19 04:18:36.341+00
-1	collection-products	{"sort": "sku", "limit": 100, "columns": [{"active": true, "accessor": "sku"}, {"active": true, "accessor": "thumb"}, {"active": false, "accessor": "adminTitle"}, {"active": true, "accessor": "title"}, {"active": true, "accessor": "price"}, {"active": true, "accessor": "featured"}, {"active": false, "accessor": "id"}, {"active": false, "accessor": "name"}, {"active": false, "accessor": "tags"}, {"active": false, "accessor": "featuredImage"}, {"active": false, "accessor": "images"}, {"active": false, "accessor": "description"}, {"active": false, "accessor": "width"}, {"active": false, "accessor": "height"}, {"active": false, "accessor": "weight"}, {"active": false, "accessor": "holds"}, {"active": false, "accessor": "firingMethod"}, {"active": false, "accessor": "foodSafe"}, {"active": false, "accessor": "dishwasherSafe"}, {"active": false, "accessor": "relatedProducts"}, {"active": false, "accessor": "updatedAt"}, {"active": true, "accessor": "createdAt"}, {"active": false, "accessor": "makingLinks"}, {"active": false, "accessor": "length"}, {"active": false, "accessor": "meta.overview"}, {"active": false, "accessor": "meta.title"}, {"active": false, "accessor": "meta.description"}, {"active": false, "accessor": "meta.image"}, {"active": false, "accessor": "meta.preview"}, {"active": true, "accessor": "active"}], "editViewType": "default"}	2026-06-02 02:18:49.877+00	2026-03-16 17:10:33.961+00
-85	collection-products-13	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-10 01:47:34.612+00	2026-05-09 03:44:10.031+00
-88	collection-products-49	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-10 21:13:04.17+00	2026-05-10 21:13:04.171+00
-43	collection-products-16	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-10 21:14:47.442+00	2026-03-19 04:21:03.436+00
-91	collection-products-5	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-11 13:19:04.244+00	2026-05-11 13:19:04.245+00
-97	collection-products-7	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-11 14:03:02.918+00	2026-05-11 14:03:02.923+00
-23	collection-products-55	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-07-15 13:20:25.759+00	2026-03-18 19:52:20.363+00
-48	collection-products-37	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 1}}}	2026-08-14 17:21:43.464+00	2026-03-19 04:29:52.578+00
-70	collection-products-85	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-10-12 21:07:56.865+00	2026-05-02 02:08:17.676+00
-101	collection-products-10	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-11 14:26:25.114+00	2026-05-11 14:26:25.115+00
-135	collection-products-96	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-30 01:06:15.07+00	2026-10-15 15:32:45.278+00
-98	collection-products-82	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 0}}}	2026-10-15 01:19:10.856+00	2026-05-11 14:10:27.439+00
-71	collection-products-86	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-14 20:03:35.183+00	2026-05-02 02:18:37.222+00
-125	collection-products-104	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 15:40:31.339+00	2026-10-14 03:57:02.015+00
-72	collection-products-87	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 0}}}	2026-11-05 01:51:35.635+00	2026-05-02 02:25:58.686+00
-109	collection-products	{"sort": "_order", "limit": 100, "columns": [{"active": true, "accessor": "sku"}, {"active": true, "accessor": "thumb"}, {"active": false, "accessor": "adminTitle"}, {"active": true, "accessor": "title"}, {"active": true, "accessor": "price"}, {"active": true, "accessor": "featured"}, {"active": false, "accessor": "id"}, {"active": false, "accessor": "name"}, {"active": false, "accessor": "tags"}, {"active": false, "accessor": "featuredImage"}, {"active": false, "accessor": "images"}, {"active": false, "accessor": "description"}, {"active": false, "accessor": "width"}, {"active": false, "accessor": "height"}, {"active": false, "accessor": "weight"}, {"active": false, "accessor": "holds"}, {"active": false, "accessor": "firingMethod"}, {"active": false, "accessor": "foodSafe"}, {"active": false, "accessor": "dishwasherSafe"}, {"active": false, "accessor": "relatedProducts"}, {"active": false, "accessor": "updatedAt"}, {"active": true, "accessor": "createdAt"}, {"active": false, "accessor": "makingLinks"}, {"active": false, "accessor": "length"}, {"active": false, "accessor": "meta.overview"}, {"active": false, "accessor": "meta.title"}, {"active": false, "accessor": "meta.description"}, {"active": false, "accessor": "meta.image"}, {"active": false, "accessor": "meta.preview"}, {"active": true, "accessor": "active"}], "editViewType": "default"}	2026-11-05 02:27:48.922+00	2026-06-02 02:18:50.056+00
-74	collection-products-89	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 16:47:13.74+00	2026-05-02 03:10:49.211+00
-77	collection-products-81	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 19:41:49.099+00	2026-05-08 19:41:49.1+00
-80	collection-products-44	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-08 20:00:22.531+00	2026-05-08 20:00:22.533+00
-83	collection-products-41	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-09 03:06:55.912+00	2026-05-09 03:06:55.913+00
-86	collection-products-23	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-10 17:22:35.59+00	2026-05-10 17:22:35.592+00
-89	collection-products-50	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-10 21:13:33.887+00	2026-05-10 21:13:33.888+00
-92	collection-products-9	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-11 13:19:35.742+00	2026-05-11 13:19:35.742+00
-95	collection-products-52	{"fields": {"_index-1": {"tabIndex": 1}}}	2026-05-11 13:53:08.525+00	2026-05-11 13:53:08.526+00
-132	collection-products-118	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 16:13:28.38+00	2026-10-14 17:54:46.71+00
-138	collection-products-111	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 16:55:14.224+00	2026-10-15 16:51:53.746+00
-149	collection-products-123	{"fields": {"_index-1-0-1": {"tabIndex": 0}}}	2026-11-05 02:40:47.696+00	2026-10-30 01:23:16.397+00
-155	collection-products-141	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-11-06 03:33:19.514+00	2026-11-06 03:33:19.138+00
-113	collection-products-93	{"fields": {"_index-1-0-1": {"tabIndex": 0}}}	2026-11-11 04:15:34.661+00	2026-10-12 21:53:32.943+00
-123	collection-products-105	{"fields": {"_index-1-0-1": {"tabIndex": 0}}}	2026-11-17 20:19:25.97+00	2026-10-14 02:13:05.69+00
-117	collection-products-99	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-16 16:20:51.786+00	2026-10-13 00:35:58.879+00
-120	collection-products-102	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-16 16:21:51.507+00	2026-10-13 01:35:38.074+00
-126	collection-products-107	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-16 16:22:34.413+00	2026-10-14 13:31:26.157+00
-115	collection-products-97	{"fields": {"images": {"collapsed": []}, "_index-1-0-1": {"tabIndex": 1}}}	2026-10-16 17:18:23.44+00	2026-10-12 23:24:22.306+00
-128	collection-products-110	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-17 01:23:09.371+00	2026-10-14 14:22:48.548+00
-18	global-gallery	{"fields": {"rows": {"collapsed": ["6a17c040d096cd4d71f5babd", "6a7609f4c495171555a5b417", "69b99b48aa9ac96a311211d9", "6a17c0a0d096cd4d71f5bac5", "69b99b48aa9ac96a311211e4", "69b99b48aa9ac96a311211dd", "69bf5a3ae2d1da234e7e6c30", "69b99b48aa9ac96a311211e1", "69b99b48aa9ac96a311211e8", "69b99b48aa9ac96a311211eb", "69b99b48aa9ac96a311211ef", "69b99b48aa9ac96a311211f3", "69b99b48aa9ac96a311211f6", "69b99b48aa9ac96a311211fa"]}, "jarRows": {"collapsed": ["6acbbe1d8babdc443e0133ab"]}, "_index-0": {"tabIndex": 4}, "rows.0.items": {"collapsed": ["6a7609fac495171555a5b419"]}, "rows.13.items": {"collapsed": ["69b99b48aa9ac96a311211f7", "69b99b48aa9ac96a311211f8"]}}, "editViewType": "default"}	2026-10-11 17:06:50.379+00	2026-03-17 16:39:13.008+00
-129	collection-products-112	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-17 01:27:48.474+00	2026-10-14 15:31:42.121+00
-144	collection-products-127	{"fields": {"_index-1-0-1": {"tabIndex": 0}}}	2026-10-27 01:46:53.176+00	2026-10-22 01:50:29.183+00
-31	collection-products-62	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 2}}}	2026-10-30 00:42:27.839+00	2026-03-19 01:30:13.934+00
-114	collection-products-94	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-30 00:45:15.031+00	2026-10-12 22:07:22.584+00
-146	collection-products-129	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-30 00:45:27.494+00	2026-10-30 00:45:27.495+00
-127	collection-products-108	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 15:41:05.221+00	2026-10-14 14:11:14.174+00
-65	collection-products-58	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 16:16:44.928+00	2026-04-09 04:53:07.637+00
-130	collection-products-115	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 16:55:43.336+00	2026-10-14 16:33:35.488+00
-26	collection-products-56	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 1}}}	2026-10-15 16:56:20.546+00	2026-03-19 00:19:14.941+00
-121	collection-products-95	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-16 16:20:02.41+00	2026-10-13 03:05:21.032+00
-152	collection-products-137	{"fields": {"_index-1-0-1": {"tabIndex": 0}}}	2026-11-05 03:01:32.301+00	2026-11-05 02:09:24.214+00
-119	collection-products-101	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-16 16:21:40.221+00	2026-10-13 01:27:35.87+00
-100	collection-products-4	{"fields": {"_index-1": {"tabIndex": 0}}}	2026-11-06 02:22:16.216+00	2026-05-11 14:24:52.615+00
-124	collection-products-106	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-16 16:22:20.212+00	2026-10-14 02:29:01.449+00
-66	collection-products-45	{"fields": {"_index-1": {"tabIndex": 0}, "_index-1-0-1": {"tabIndex": 0}}}	2026-10-16 17:14:48.221+00	2026-04-09 04:59:27.582+00
-118	collection-products-100	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-11-06 03:14:30.786+00	2026-10-13 00:55:09.725+00
-142	collection-products-116	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-17 01:27:12.661+00	2026-10-17 01:27:12.663+00
-150	collection-products-136	{"fields": {"_index-1-0-1": {"tabIndex": 0}}}	2026-11-11 03:54:14.179+00	2026-10-30 01:23:48.033+00
-143	collection-products-126	{"fields": {"_index-1-0-1": {"tabIndex": 0}}}	2026-10-22 02:14:57.237+00	2026-10-22 01:40:49.771+00
-136	collection-products-109	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-30 00:43:05.987+00	2026-10-15 15:50:55.559+00
-156	collection-products-142	{"fields": {"_index-1-0-1": {"tabIndex": 0}}}	2026-11-11 04:11:11.062+00	2026-11-11 03:55:52.919+00
-140	collection-products-122	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-10-30 00:50:10.425+00	2026-10-16 17:17:30.271+00
-151	collection-products-132	{"fields": {"_index-1-0-1": {"tabIndex": 1}}}	2026-10-30 15:22:34.732+00	2026-10-30 15:22:34.733+00
-153	collection-products-134	{"fields": {"_index-1-0-1": {"tabIndex": 2}}}	2026-11-05 02:26:54.548+00	2026-11-05 02:26:54.549+00
-154	collection-products-139	{"fields": {"_index-1-0-1": {"tabIndex": 0}}}	2026-11-06 02:30:49.62+00	2026-11-06 02:24:26.046+00
-\.
-
-
---
--- Data for Name: payload_preferences_rels; Type: TABLE DATA; Schema: public; Owner: -
---
-
-COPY public.payload_preferences_rels (id, "order", parent_id, path, users_id) FROM stdin;
-348	\N	101	user	1
-349	\N	102	user	1
-3	\N	2	user	1
-176	\N	54	user	1
-250	\N	68	user	1
-350	\N	103	user	1
-7	\N	5	user	1
-8	\N	6	user	1
-9	\N	7	user	1
-179	\N	51	user	1
-11	\N	9	user	1
-12	\N	10	user	1
-13	\N	11	user	1
-625	\N	142	user	1
-626	\N	129	user	1
-627	\N	131	user	1
-355	\N	37	user	1
-445	\N	18	user	1
-187	\N	53	user	1
-22	\N	14	user	1
-23	\N	15	user	1
-446	\N	70	user	1
-26	\N	3	user	1
-359	\N	61	user	1
-30	\N	8	user	1
-31	\N	16	user	1
-360	\N	56	user	1
-362	\N	78	user	1
-35	\N	13	user	1
-363	\N	12	user	1
-636	\N	143	user	1
-104	\N	28	user	1
-639	\N	52	user	1
-45	\N	19	user	1
-368	\N	57	user	1
-371	\N	25	user	1
-373	\N	20	user	1
-375	\N	71	user	1
-643	\N	144	user	1
-377	\N	104	user	1
-645	\N	145	user	1
-274	\N	60	user	1
-380	\N	17	user	1
-381	\N	105	user	1
-382	\N	106	user	1
-383	\N	107	user	1
-125	\N	34	user	1
-126	\N	35	user	1
-649	\N	31	user	1
-650	\N	136	user	1
-283	\N	27	user	1
-651	\N	114	user	1
-652	\N	146	user	1
-285	\N	69	user	1
-286	\N	64	user	1
-287	\N	63	user	1
-655	\N	140	user	1
-289	\N	30	user	1
-656	\N	139	user	1
-139	\N	39	user	1
-658	\N	147	user	1
-142	\N	42	user	1
-144	\N	32	user	1
-145	\N	44	user	1
-146	\N	45	user	1
-147	\N	46	user	1
-148	\N	47	user	1
-477	\N	94	user	1
-150	\N	49	user	1
-151	\N	50	user	1
-570	\N	98	user	1
-154	\N	4	user	1
-294	\N	36	user	1
-661	\N	135	user	1
-662	\N	148	user	1
-572	\N	134	user	1
-298	\N	74	user	1
-301	\N	55	user	1
-302	\N	33	user	1
-303	\N	29	user	1
-304	\N	76	user	1
-305	\N	77	user	1
-576	\N	125	user	1
-577	\N	127	user	1
-669	\N	151	user	1
-236	\N	67	user	1
-401	\N	40	user	1
-402	\N	41	user	1
-403	\N	108	user	1
-583	\N	132	user	1
-585	\N	65	user	1
-244	\N	62	user	1
-586	\N	133	user	1
-407	\N	23	user	1
-587	\N	137	user	1
-310	\N	79	user	1
-311	\N	80	user	1
-312	\N	81	user	1
-313	\N	82	user	1
-314	\N	59	user	1
-673	\N	72	user	1
-319	\N	83	user	1
-320	\N	84	user	1
-410	\N	110	user	1
-323	\N	85	user	1
-324	\N	86	user	1
-325	\N	87	user	1
-326	\N	88	user	1
-327	\N	89	user	1
-329	\N	43	user	1
-331	\N	24	user	1
-332	\N	91	user	1
-333	\N	92	user	1
-334	\N	93	user	1
-336	\N	95	user	1
-412	\N	48	user	1
-413	\N	38	user	1
-340	\N	97	user	1
-342	\N	21	user	1
-500	\N	22	user	1
-344	\N	99	user	1
-414	\N	90	user	1
-415	\N	75	user	1
-593	\N	138	user	1
-506	\N	111	user	1
-507	\N	112	user	1
-594	\N	130	user	1
-595	\N	26	user	1
-512	\N	58	user	1
-514	\N	73	user	1
-607	\N	121	user	1
-610	\N	116	user	1
-611	\N	117	user	1
-613	\N	119	user	1
-614	\N	120	user	1
-615	\N	122	user	1
-616	\N	124	user	1
-617	\N	126	user	1
-618	\N	66	user	1
-621	\N	115	user	1
-623	\N	141	user	1
-624	\N	128	user	1
-678	\N	153	user	1
-680	\N	109	user	1
-682	\N	149	user	1
-683	\N	152	user	1
-684	\N	100	user	1
-685	\N	96	user	1
-692	\N	154	user	1
-694	\N	118	user	1
-696	\N	155	user	1
-697	\N	150	user	1
-704	\N	156	user	1
-705	\N	113	user	1
-706	\N	123	user	1
+1	dev	-1	2026-11-30 05:02:02.093+00	2026-03-16 16:07:06.694+00
+17	20261009_164928_gallery_row_tags	13	2026-11-30 03:30:39.45+00	2026-11-30 03:30:39.449+00
+18	20261009_165813_gallery_row_aspect_ratio	13	2026-11-30 03:30:39.468+00	2026-11-30 03:30:39.468+00
+19	20261009_175353_gallery_category_tabs	13	2026-11-30 03:30:39.48+00	2026-11-30 03:30:39.48+00
+20	20261009_175932_gallery_add_jars	13	2026-11-30 03:30:39.485+00	2026-11-30 03:30:39.485+00
+21	20261009_192547_gallery_portrait_aspect_ratio	13	2026-11-30 03:30:39.49+00	2026-11-30 03:30:39.49+00
+22	20261009_192749_gallery_landscape_aspect_ratio	13	2026-11-30 03:30:39.493+00	2026-11-30 03:30:39.493+00
+23	20261009_225222_gallery_single_image_block	13	2026-11-30 03:30:39.498+00	2026-11-30 03:30:39.498+00
+24	20261009_225508_gallery_classic_aspect_ratio	13	2026-11-30 03:30:39.501+00	2026-11-30 03:30:39.501+00
+25	20261009_230131_gallery_contain_default	13	2026-11-30 03:30:39.506+00	2026-11-30 03:30:39.506+00
+26	20261119_031303_add_collection_title_icon	13	2026-11-30 03:30:39.511+00	2026-11-30 03:30:39.511+00
+27	20261119_033252_replace_collection_title_icon_weight_with_color	13	2026-11-30 03:30:39.516+00	2026-11-30 03:30:39.515+00
+28	20261130_025759_add_query_presets	13	2026-11-30 03:30:39.519+00	2026-11-30 03:30:39.519+00
 \.
 
 
@@ -5941,11 +5791,13 @@ COPY public.products (id, admin_title, sku, title, name, price, featured, thumb_
 104	T-0011-PUR — Petal Tray	T-0011-PUR	Petal Tray - Glacier	Petal Tray	28	f	697	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A slipcast ceramic petal tray designed to add a delicate, sculptural touch to your table or vanity. The gently curved form is perfect for serving condiments, dipping sauces, olives, tea bags, or small bites, making it a charming addition to dinner parties, charcuterie boards, and everyday meals.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Beyond the table, this versatile stoneware tray doubles as a jewelry dish for rings and earrings or a catchall for small essentials. Both decorative and functional, the handmade ceramic design brings subtle color, texture, and artisan craftsmanship to any space.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	0.75	110	\N	electric-6	t	t	2026-10-15 15:40:44.899+00	2026-10-14 01:57:54.703+00	b0ki	5.5	\N	\N	\N	t
 97	M-0051-PUR — Mug	M-0051-PUR	Speckled Mug - Purple	Mug	55	f	652	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	4.25	3.75	353	17.8	electric-6	t	t	2026-10-16 16:24:00.08+00	2026-10-12 23:24:13.04+00	b0m	\N	\N	\N	\N	t
 21	M-0005-PUR — Mug	M-0005-PUR	Ceramic Mug - Purple	Mug	50	f	99	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}	2.5	5	427	20	electric-6	t	t	2026-06-02 02:22:49.139+00	2026-03-17 18:15:44.574+00	ak	\N	\N	\N	\N	f
+48	P-0005-COP — Cruet	P-0005-COP	Ceramic Cruet - White & Copper Green	Cruet	38	f	233	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small bottle perfect for broth, soy sauce, cooking oils, or dairy like half and half for coffee service, or milk for cereal and tea. Cork included.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Its compact size makes it easy to handle at the table while adding a thoughtful, handmade touch to everyday meals and gatherings.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": "ltr"}}	2.5	4.25	273	6.8	electric-6	t	t	2026-09-15 23:59:44.356+00	2026-03-17 18:17:45.681+00	b06	\N	\N	\N	\N	f
 20	M-0004-COP — Mug	M-0004-COP	Ceramic Mug - White & Copper Green	Mug	50	f	93	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}	3.75	4.75	362	16	electric-6	t	t	2026-06-02 02:22:49.483+00	2026-03-17 18:15:40.254+00	b0b	\N	\N	\N	\N	f
 22	M-0006-GRN — Mug	M-0006-GRN	Ceramic Mug - Green & Purple	Mug	50	f	104	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}	3.5	4.5	432	18.4	electric-6	t	t	2026-09-15 23:59:44.043+00	2026-03-17 18:15:48.913+00	ao	\N	\N	\N	\N	f
 3	B-0003-COP — MD Bowl	B-0003-COP	Medium Stoneware Bowl - White & Copper Green	MD Bowl	52	f	12	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Wheel-thrown and perfectly sized for entrées or soups, this bowl includes handmade handles for comfortable, easy serving.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Durable stoneware bowls are made to last a lifetime — bringing beauty, balance, and intention to the meals you return to every day.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}	6.6	3.5	702	34.85	electric-6	t	t	2026-09-15 23:59:44.384+00	2026-03-17 18:14:28.982+00	b08	\N	\N	\N	\N	f
 98	M-0052-BLK — Mug	M-0052-BLK	Stoneware Mug - Black	Mug	55	f	657	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4.4	338	17.5	electric-6	t	t	2026-10-16 16:24:09.539+00	2026-10-13 00:23:07.645+00	b0n	\N	\N	\N	\N	t
 73	T-0009-GRN — Petal Tray	T-0009-GRN	Petal Tray - Green & Brown	Petal Tray	28	f	462	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A slipcast ceramic petal tray glazed in green, designed to add a delicate, sculptural touch to your table or vanity. The gently curved form is perfect for serving condiments, dipping sauces, olives, tea bags, or small bites, making it a charming addition to dinner parties, charcuterie boards, and everyday meals.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Beyond the table, this versatile stoneware tray doubles as a jewelry dish for rings and earrings or a catchall for small essentials. Both decorative and functional, the handmade ceramic design brings subtle color, texture, and artisan craftsmanship to any space.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	0.75	110	\N	electric-6	t	t	2026-08-28 17:27:50.787+00	2026-04-09 03:14:12.737+00	aui	5.5	\N	\N	\N	f
+101	M-0055-BLK — Mug	M-0055-BLK	Stoneware Mug - Black	Mug	55	t	671	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	4	4.25	330	17.2	electric-6	t	t	2026-10-16 16:21:45.516+00	2026-10-13 01:27:34.388+00	b0o	\N	\N	\N	\N	t
 143	M-0074-PUR — Mug	M-0074-PUR	Mug - Glacial Blue over Brick Red Slip	Mug	55	f	876	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.5	3.9	402	15	electric-6	t	t	2026-11-11 04:05:24.802+00	2026-11-11 04:04:57.835+00	b0kp		\N	\N	\N	t
 125	M-0062-PUR — Mug	M-0062-PUR	Mug - Glacial Blue	Mug	55	f	786	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4	382	14.75	electric-6	t	t	2026-10-22 01:13:14.649+00	2026-10-22 01:12:54.613+00	b0l9	\N	\N	\N	\N	t
 69	M-0032-WHT — Mug	M-0032-WHT	Mug - White	Mug	50	t	445	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.5	4.75	386	18.5	electric-6	t	t	2026-06-02 02:22:47.91+00	2026-03-21 02:08:25.892+00	9w	\N	\N	\N	\N	f
@@ -5981,8 +5833,6 @@ COPY public.products (id, admin_title, sku, title, name, price, featured, thumb_
 46	P-0002-BLU — Cruet	P-0002-BLU	Ceramic Cruet - Blue & White	Cruet	38	f	224	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small bottle perfect for broth, soy sauce, cooking oils, or dairy like half and half for coffee service, or milk for cereal and tea. Cork included.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Its compact size makes it easy to handle at the table while adding a thoughtful, handmade touch to everyday meals and gatherings.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}	2.5	4.25	273	6.8	electric-6	t	t	2026-09-15 23:59:43.563+00	2026-03-17 18:17:38.597+00	a3	\N	\N	\N	\N	f
 78	M-0039-GRN — Mug	M-0039-GRN	Ceramic Mug - Green	Mug	50	f	491	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and handle design give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	3.5	4.5	503	17.6	electric-6	t	t	2026-09-15 23:59:43.694+00	2026-04-09 04:19:50.487+00	a5i	\N	\N	\N	\N	f
 5	B-0005-GRN — MD Bowl	B-0005-GRN	Small Stoneware Bowl - Olive Green	MD Bowl	42	f	20	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small to medium sized wheel thrown bowl great for pasta and rice entrees sized decorated in an olive green glaze.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Durable stoneware bowls are made to last a lifetime — bringing beauty, balance, and intention to the meals you return to every day.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}	6.2	2.75	417	21	electric-6	t	t	2026-09-15 23:59:44.123+00	2026-03-17 18:14:36.826+00	ay	\N	\N	\N	\N	f
-48	P-0005-COP — Cruet	P-0005-COP	Ceramic Cruet - White & Copper Green	Cruet	38	f	233	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small bottle perfect for broth, soy sauce, cooking oils, or dairy like half and half for coffee service, or milk for cereal and tea. Cork included.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Its compact size makes it easy to handle at the table while adding a thoughtful, handmade touch to everyday meals and gatherings.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": "ltr"}}	2.5	4.25	273	6.8	electric-6	t	t	2026-09-15 23:59:44.356+00	2026-03-17 18:17:45.681+00	b06	\N	\N	\N	\N	f
-101	M-0055-BLK — Mug	M-0055-BLK	Stoneware Mug - Black	Mug	55	t	671	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	4	4.25	330	17.2	electric-6	t	t	2026-10-16 16:21:45.516+00	2026-10-13 01:27:34.388+00	b0o	\N	\N	\N	\N	t
 108	T-0012-PUR — Petal Tray	T-0012-PUR	Ceramic Petal Tray -  Glacier	Petal Tray	28	f	709	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A slipcast ceramic petal tray designed to add a delicate, sculptural touch to your table or vanity. The gently curved form is perfect for serving condiments, dipping sauces, olives, tea bags, or small bites, making it a charming addition to dinner parties, charcuterie boards, and everyday meals.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Beyond the table, this versatile stoneware tray doubles as a jewelry dish for rings and earrings or a catchall for small essentials. Both decorative and functional, the handmade ceramic design brings subtle color, texture, and artisan craftsmanship to any space.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	0.75	110	\N	electric-6	t	t	2026-10-17 00:59:32.497+00	2026-10-14 13:56:26.947+00	b0k9	5.5	\N	\N	\N	t
 64	M-0029-PUR — Mug	M-0029-PUR	Ceramic Mug - Purple	Mug	50	f	411	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	3.5	4	437	19	electric-6	t	t	2026-06-02 02:22:49.109+00	2026-03-19 02:17:39.41+00	aji	\N	\N	\N	\N	f
 10	C-0002-COP — Cup	C-0002-COP	Ceramic Cup - White & Copper Green	Cup	40	f	40	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Glazed in a clean white finish and accented with a hand-brushed green copper wash around the rim, each cup carries subtle variation and depth. Wheel-thrown from durable stoneware, it’s made to be used daily — whether for drink or creative workspaces.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textFormat": 0}], "direction": "ltr"}}	3.75	4.5	324	16.83	electric-6	t	t	2026-09-15 23:59:44.435+00	2026-03-17 18:14:55.963+00	b0a	\N	\N	\N	\N	f
@@ -6057,11 +5907,22 @@ COPY public.products (id, admin_title, sku, title, name, price, featured, thumb_
 130	M-0067-GRN — Mug	M-0067-GRN	Stoneware Mug - Green on Speckled Terracotta	Mug	55	f	811	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4	400	16.4	electric-6	t	t	2026-10-27 01:49:20.726+00	2026-10-27 01:48:53.592+00	b0h5	\N	\N	\N	\N	t
 111	T-0015-BLU — Petal Tray	T-0015-BLU	Petal Tray - Blue & Purple	Petal Tray	28	f	721	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A slipcast ceramic petal tray designed to add a delicate, sculptural touch to your table or vanity. The gently curved form is perfect for serving condiments, dipping sauces, olives, tea bags, or small bites, making it a charming addition to dinner parties, charcuterie boards, and everyday meals.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Beyond the table, this versatile stoneware tray doubles as a jewelry dish for rings and earrings or a catchall for small essentials. Both decorative and functional, the handmade ceramic design brings subtle color, texture, and artisan craftsmanship to any space.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	0.75	110	\N	electric-6	t	t	2026-10-17 01:03:09.773+00	2026-10-14 14:29:21.032+00	b0qi	5.5	\N	\N	\N	t
 131	M-0068-GRN — Mug	M-0068-GRN	Stoneware Mug - Green on Speckled Terracotta	Mug	55	f	817	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4	405	17.9	electric-6	t	t	2026-10-27 02:05:33.638+00	2026-10-27 02:04:49.932+00	b0h3	\N	\N	\N	\N	t
-138	P-0017-PUR — Cruet	P-0017-PUR	Ceramic Cruet - Purple over Terracotta	Cruet	38	f	847	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small bottle perfect for broth, soy sauce, salad dressings, cooking oils, or dairy like half and half for coffee service, or milk for cereal and tea. Cork included.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Its compact size makes it easy to handle at the table while adding a thoughtful, handmade touch to everyday meals and gatherings.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	2.5	4.25	273	6.8	electric-6	t	t	2026-11-05 02:27:56.26+00	2026-11-05 02:27:14.545+00	b0k4	\N	\N	\N	\N	t
 137	B-0013-PUR — Berry Bowl	B-0013-PUR	Stoneware Berry Bowl - Glacial Blue on Black Slip	Berry Bowl	55	t	844	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "left", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small berry bowl for rinsing fresh fruit and vegetables, complete with handbuilt handles. Perfect for spring mornings and summer gatherings. Also serves as a great display bowl for your citrus on your countertop when not in use.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "left", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Durable stoneware is made to last a lifetime — bringing beauty, balance, and intention to the meals you return to every day.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	6	2.8	607	\N	electric-6	t	t	2026-11-05 03:08:40.007+00	2026-11-05 02:09:22.828+00	b0kr	8.5	\N	\N	\N	t
 141	M-0072-PUR — Mug	M-0072-PUR	Mug - Purple glaze over Brick Red	Mug	55	f	862	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.5	4.25	442	18.25	electric-6	t	t	2026-11-06 03:36:38.802+00	2026-11-06 03:33:17.056+00	b0kn	\N	\N	\N	\N	t
 140	M-0071-BLU — Mug	M-0071-BLU	Stoneware Mug - Turquoise on Speckled Terracotta	Mug	55	f	857	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and handle design give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	4.4	371	16	electric-6	t	t	2026-11-06 03:54:30.675+00	2026-11-06 03:15:48.989+00	b0q5	\N	\N	\N	\N	t
 142	M-0073-PUR — Mug	M-0073-PUR	Mug - Glacial Blue over Dark Brown Slip	Mug	55	f	872	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4.4	430	17	electric-6	t	t	2026-11-11 04:00:08.429+00	2026-11-11 03:55:50.693+00	b0ke	\N	\N	\N	\N	t
+146	B-0015-BLU — Sm Bowl	B-0015-BLU	Stoneware Ceramic Bowl - Turquoise over Speckled Clay	Sm Bowl	40	f	891	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small wheel thrown bowl perfect for cereal, ice cream, soup & small entrees. Dipped in a turquoise glaze over a speckled clay body.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Durable stoneware bowls are made to last a lifetime — bringing beauty, balance, and intention to the meals you return to every day.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	5.8	2.5	447	18	electric-6	t	t	2026-11-30 02:09:13.314+00	2026-11-30 02:01:40.464+00	b0ow	\N	\N	\N	\N	t
+147	B-0016-PUR — Sm Bowl	B-0016-PUR	Stoneware Ceramic Bowl - Glacial Blue	Sm Bowl	40	f	895	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small wheel thrown bowl perfect for cereal, ice cream, snacks, soup & small entrees. Dipped in a glacial blue glaze over brown slip.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Durable stoneware bowls are made to last a lifetime — bringing beauty, balance, and intention to the meals you return to every day.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	5.25	2.5	449	16	electric-6	t	t	2026-11-30 02:21:02.066+00	2026-11-30 02:20:32.256+00	b0kg	\N	\N	\N	\N	t
+148	B-0017-PUR — Sm Bowl	B-0017-PUR	Stoneware Ceramic Bowl - Glacial Blue	Sm Bowl	40	f	899	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small wheel thrown bowl perfect for cereal, ice cream, snacks, soup & small entrees. Dipped in a glacial blue glaze over brown slip.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Durable stoneware bowls are made to last a lifetime — bringing beauty, balance, and intention to the meals you return to every day.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	5.25	2.5	436	16.6	electric-6	t	t	2026-11-30 02:34:02.277+00	2026-11-30 02:33:17.337+00	b0kf	\N	\N	\N	\N	t
+149	M-0077-BLU — Mug	M-0077-BLU	Mug - Electric Blue	Mug	55	f	904	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4	395	16.4	electric-6	t	t	2026-11-30 02:47:24.863+00	2026-11-30 02:45:54.057+00	b0qn	\N	\N	\N	\N	t
+150	M-0078-PNK — Mug	M-0078-PNK	Stoneware Mug - Tan & Pink	Mug	55	f	909	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and handle design give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	4	373	15.17	electric-6	t	t	2026-11-30 03:08:29.079+00	2026-11-30 03:08:12.144+00	b0k1	\N	\N	\N	\N	t
+151	M-0079-PNK — Mug	M-0079-PNK	Handmade Ceramic Mug - Pink & White	Mug	55	f	914	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and handle design give the form a distinctive silhouette while maintaining a comfortable grip in hand. Glazed white & pink over a speckled slip.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4.25	423	17.14	electric-6	t	t	2026-11-30 03:22:30.46+00	2026-11-30 03:21:25.587+00	b0k1i	\N	\N	\N	\N	t
+152	M-0080-GRN — Mug	M-0080-GRN	Stoneware Mug - Green & White	Mug	55	f	919	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and handle design give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	4.25	409	17.5	electric-6	t	t	2026-11-30 03:39:59.967+00	2026-11-30 03:38:49.398+00	b0gr	\N	\N	\N	\N	t
+153	V-0001-PUR — Vase	V-0001-PUR	Ceramic Vase - Purple	Vase	80	f	923	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Carved ceramic vase in an art deco style glazed purple over terracotta slip. Great for flowers from the farmers market, or as an object of interest on your bookshelf when not in use.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	4	7.75	782	27	electric-6	t	t	2026-11-30 03:59:53.075+00	2026-11-30 03:55:30.106+00	b0k39	\N	\N	\N	\N	t
+138	P-0017-PUR — Cruet	P-0017-PUR	Ceramic Cruet - Purple over Terracotta	Cruet	38	f	847	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small bottle perfect for broth, soy sauce, salad dressings, cooking oils, or dairy like half and half for coffee service, or milk for cereal and tea. Cork included.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Its compact size makes it easy to handle at the table while adding a thoughtful, handmade touch to everyday meals and gatherings.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	2.5	4.25	273	6.8	electric-6	t	t	2026-11-30 04:25:20.706+00	2026-11-05 02:27:14.545+00	b0k4	\N	\N	\N	\N	t
+154	M-0081-PUR — Mug	M-0081-PUR	Mug - Purple glaze over terracotta slip	Mug	55	f	933	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.9	4.75	453	20.4	electric-6	t	t	2026-11-30 04:41:27.009+00	2026-11-30 04:23:24.714+00	b0k29	\N	\N	\N	\N	t
+155	M-0082-PUR — Mug	M-0082-PUR	Mug - Purple glaze over terracotta slip	Mug	55	f	938	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	\N	\N	\N	\N	electric-6	f	f	2026-11-30 04:39:47.918+00	2026-11-30 04:39:29.248+00	b0k2e	\N	\N	\N	\N	t
+156	M-0083-PUR — Mug	M-0083-PUR	Mug - Glacial blue over brown slip	Mug	55	f	943	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4.2	414	15.2	electric-6	t	t	2026-11-30 04:50:58.894+00	2026-11-30 04:50:42.717+00	b0kei	\N	\N	\N	\N	t
 \.
 
 
@@ -6471,9 +6332,6 @@ COPY public.products_images (_order, _parent_id, id, image_id) FROM stdin;
 1	120	6ad029d2cba7d4731559c7db	755
 2	120	6ad029d6cba7d4731559c7dd	756
 3	120	6ad029dbcba7d4731559c7df	758
-1	138	6aebe94f78baae4162289508	845
-2	138	6aebe95378baae416228950a	846
-3	138	6aebe95878baae416228950c	848
 1	141	6aed4a3718515ddae3c212b6	858
 2	141	6aed4a3d18515ddae3c212b8	859
 3	141	6aed4a4218515ddae3c212ba	860
@@ -6716,6 +6574,49 @@ COPY public.products_images (_order, _parent_id, id, image_id) FROM stdin;
 1	88	69f562ad6a89551009457af6	540
 2	88	69f562b36a89551009457af8	542
 3	88	69f562ca6a89551009457afa	538
+1	146	6b0cda645398da537ccd087b	888
+2	146	6b0cda695398da537ccd087d	889
+3	146	6b0cda6d5398da537ccd087f	890
+1	147	6b0cdd031b8b9b962e27085e	892
+2	147	6b0cdd091b8b9b962e270860	893
+3	147	6b0cdd0d1b8b9b962e270862	894
+1	148	6b0ce02c1b8b9b962e270864	896
+2	148	6b0ce0321b8b9b962e270866	897
+3	148	6b0ce0381b8b9b962e270868	898
+1	149	6b0ce31d1b8b9b962e27086a	900
+2	149	6b0ce3211b8b9b962e27086c	901
+3	149	6b0ce3271b8b9b962e27086e	902
+4	149	6b0ce32b1b8b9b962e270870	903
+1	150	6b0ce7ef1b8b9b962e270872	905
+2	150	6b0ce7f51b8b9b962e270874	906
+3	150	6b0ce7fa1b8b9b962e270876	907
+4	150	6b0ce7fe1b8b9b962e270878	908
+1	151	6b0ceb901b8b9b962e27087a	910
+2	151	6b0ceb951b8b9b962e27087c	911
+3	151	6b0ceb991b8b9b962e27087e	912
+4	151	6b0ceb9f1b8b9b962e270880	913
+1	152	6b0cefb31b8b9b962e270882	915
+2	152	6b0cefb91b8b9b962e270884	916
+3	152	6b0cefbd1b8b9b962e270886	917
+4	152	6b0cefc21b8b9b962e270888	918
+1	153	6b0cf3331b8b9b962e27088a	920
+2	153	6b0cf3371b8b9b962e27088c	921
+3	153	6b0cf33c1b8b9b962e27088e	922
+1	138	6aebe94f78baae4162289508	845
+2	138	6aebe95378baae416228950a	846
+3	138	6aebe95878baae416228950c	848
+1	155	6b0cfdd37b265b9f67178915	934
+2	155	6b0cfddb7b265b9f67178917	935
+3	155	6b0cfddf7b265b9f67178919	936
+4	155	6b0cfde27b265b9f6717891b	937
+1	154	6b0cf9d61b8b9b962e270890	929
+2	154	6b0cf9db1b8b9b962e270892	930
+3	154	6b0cf9df1b8b9b962e270894	931
+4	154	6b0cf9e31b8b9b962e270896	932
+1	156	6b0cffd87b265b9f6717891d	939
+2	156	6b0cffdc7b265b9f6717891f	940
+3	156	6b0cffe17b265b9f67178921	941
+4	156	6b0cffe57b265b9f67178923	942
 \.
 
 
@@ -7216,6 +7117,43 @@ COPY public.products_rels (id, "order", parent_id, path, products_id) FROM stdin
 2371	2	105	relatedProducts	113
 2372	3	105	relatedProducts	120
 2373	4	105	relatedProducts	118
+2382	1	146	relatedProducts	140
+2383	2	146	relatedProducts	103
+2384	3	146	relatedProducts	102
+2385	4	146	relatedProducts	134
+2390	1	147	relatedProducts	108
+2391	2	147	relatedProducts	104
+2392	3	147	relatedProducts	142
+2393	4	147	relatedProducts	125
+2398	1	148	relatedProducts	147
+2399	2	148	relatedProducts	143
+2400	3	148	relatedProducts	108
+2401	4	148	relatedProducts	123
+2406	1	150	relatedProducts	94
+2407	2	150	relatedProducts	129
+2408	3	150	relatedProducts	114
+2409	4	150	relatedProducts	132
+2418	1	151	relatedProducts	150
+2419	2	151	relatedProducts	129
+2420	3	151	relatedProducts	94
+2421	4	151	relatedProducts	132
+2428	1	153	relatedProducts	138
+2429	2	153	relatedProducts	139
+2438	1	138	relatedProducts	153
+2439	2	138	relatedProducts	139
+2440	3	138	relatedProducts	154
+2455	1	155	relatedProducts	153
+2456	2	155	relatedProducts	139
+2457	3	155	relatedProducts	138
+2458	4	155	relatedProducts	154
+2459	1	154	relatedProducts	153
+2460	2	154	relatedProducts	139
+2461	3	154	relatedProducts	138
+2462	4	154	relatedProducts	155
+2467	1	156	relatedProducts	148
+2468	2	156	relatedProducts	142
+2469	3	156	relatedProducts	108
+2470	4	156	relatedProducts	125
 \.
 
 
@@ -7291,7 +7229,6 @@ COPY public.products_tags ("order", parent_id, value, id) FROM stdin;
 1	123	drink	1272
 1	25	drink	808
 1	31	drink	809
-1	138	pour	1273
 1	137	eat	1275
 1	121	pour	1173
 1	139	eat	1279
@@ -7392,6 +7329,18 @@ COPY public.products_tags ("order", parent_id, value, id) FROM stdin;
 1	133	pour	1254
 1	134	pour	1256
 1	135	drink	1259
+1	146	eat	1302
+1	147	eat	1304
+1	148	eat	1307
+1	149	drink	1310
+1	150	drink	1312
+1	151	drink	1315
+1	152	drink	1318
+1	153	display	1322
+1	138	pour	1327
+1	155	drink	1332
+1	154	drink	1333
+1	156	drink	1335
 \.
 
 
@@ -7520,24 +7469,6 @@ COPY public.stockists_stockists (_order, _parent_id, id, name, info, address, ma
 
 COPY public.store_settings (id, store_open, updated_at, created_at, closed_message) FROM stdin;
 1	t	2026-10-12 21:22:42.584+00	2026-05-21 15:45:30.29+00	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Thanks to everyone who came to the Fall edition of  The Chicago Pottery Market. It was such a great turnout. My online store will be down for a few weeks while I work on restocking. If you'd like to be notified when it reopens, please ", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"id": "6aaad75d3eff237b8db67fae", "type": "link", "fields": {"url": "https://dashboard.mailerlite.com/forms/1180415/139804329901032987/share", "newTab": true, "linkType": "custom"}, "format": "", "indent": 0, "version": 3, "children": [{"mode": "normal", "text": "sign up for the mailing list", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null}, {"mode": "normal", "text": ".", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}
-\.
-
-
---
--- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: -
---
-
-COPY public.users (id, name, updated_at, created_at, email, reset_password_token, reset_password_expiration, salt, hash, login_attempts, lock_until, reset_password_requested_at) FROM stdin;
-1	Davey	2026-10-14 17:23:22.502+00	2026-03-16 16:07:37.97+00	david@raygun.org	\N	\N	fcb116ce51b5fae7234691cf8f0156cd26681588a6c73da8cceedc69fe0971c3	pbkdf2-sha256-v1:1c16a42fd054083ce0d11345c959d7caa6f52e8e79bbb553322b2d5c44a933ad	0	\N	\N
-\.
-
-
---
--- Data for Name: users_sessions; Type: TABLE DATA; Schema: public; Owner: -
---
-
-COPY public.users_sessions (_order, _parent_id, id, created_at, expires_at) FROM stdin;
-1	1	5629e816-a5b4-46c0-9ba0-f978253c818a	2026-11-19 17:47:13.582+00	2026-11-19 19:47:13.582+00
 \.
 
 
@@ -7748,7 +7679,7 @@ SELECT pg_catalog.setval('public.links_id_seq', 1, true);
 -- Name: media_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.media_id_seq', 887, true);
+SELECT pg_catalog.setval('public.media_id_seq', 943, true);
 
 
 --
@@ -7804,35 +7735,49 @@ SELECT pg_catalog.setval('public.payload_kv_id_seq', 1, false);
 -- Name: payload_locked_documents_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 817, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 831, true);
 
 
 --
 -- Name: payload_locked_documents_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1445, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1473, true);
 
 
 --
 -- Name: payload_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_migrations_id_seq', 16, true);
+SELECT pg_catalog.setval('public.payload_migrations_id_seq', 28, true);
 
 
 --
 -- Name: payload_preferences_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_preferences_id_seq', 156, true);
+SELECT pg_catalog.setval('public.payload_preferences_id_seq', 166, true);
 
 
 --
 -- Name: payload_preferences_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_preferences_rels_id_seq', 706, true);
+SELECT pg_catalog.setval('public.payload_preferences_rels_id_seq', 747, true);
+
+
+--
+-- Name: payload_query_presets_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.payload_query_presets_id_seq', 2, true);
+
+
+--
+-- Name: payload_query_presets_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.payload_query_presets_rels_id_seq', 6, true);
 
 
 --
@@ -7860,21 +7805,21 @@ SELECT pg_catalog.setval('public.products_featured_image_id_seq', 31, true);
 -- Name: products_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.products_id_seq', 145, true);
+SELECT pg_catalog.setval('public.products_id_seq', 156, true);
 
 
 --
 -- Name: products_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.products_rels_id_seq', 2373, true);
+SELECT pg_catalog.setval('public.products_rels_id_seq', 2470, true);
 
 
 --
 -- Name: products_tags_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.products_tags_id_seq', 1298, true);
+SELECT pg_catalog.setval('public.products_tags_id_seq', 1335, true);
 
 
 --
@@ -8603,6 +8548,22 @@ ALTER TABLE ONLY public.payload_preferences
 
 ALTER TABLE ONLY public.payload_preferences_rels
     ADD CONSTRAINT payload_preferences_rels_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: payload_query_presets payload_query_presets_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payload_query_presets
+    ADD CONSTRAINT payload_query_presets_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: payload_query_presets_rels payload_query_presets_rels_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payload_query_presets_rels
+    ADD CONSTRAINT payload_query_presets_rels_pkey PRIMARY KEY (id);
 
 
 --
@@ -10721,6 +10682,48 @@ CREATE INDEX payload_preferences_updated_at_idx ON public.payload_preferences US
 
 
 --
+-- Name: payload_query_presets_created_at_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX payload_query_presets_created_at_idx ON public.payload_query_presets USING btree (created_at);
+
+
+--
+-- Name: payload_query_presets_rels_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX payload_query_presets_rels_order_idx ON public.payload_query_presets_rels USING btree ("order");
+
+
+--
+-- Name: payload_query_presets_rels_parent_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX payload_query_presets_rels_parent_idx ON public.payload_query_presets_rels USING btree (parent_id);
+
+
+--
+-- Name: payload_query_presets_rels_path_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX payload_query_presets_rels_path_idx ON public.payload_query_presets_rels USING btree (path);
+
+
+--
+-- Name: payload_query_presets_rels_users_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX payload_query_presets_rels_users_id_idx ON public.payload_query_presets_rels USING btree (users_id);
+
+
+--
+-- Name: payload_query_presets_updated_at_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX payload_query_presets_updated_at_idx ON public.payload_query_presets USING btree (updated_at);
+
+
+--
 -- Name: posts__status_idx; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -12144,6 +12147,22 @@ ALTER TABLE ONLY public.payload_preferences_rels
 
 
 --
+-- Name: payload_query_presets_rels payload_query_presets_rels_parent_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payload_query_presets_rels
+    ADD CONSTRAINT payload_query_presets_rels_parent_fk FOREIGN KEY (parent_id) REFERENCES public.payload_query_presets(id) ON DELETE CASCADE;
+
+
+--
+-- Name: payload_query_presets_rels payload_query_presets_rels_users_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payload_query_presets_rels
+    ADD CONSTRAINT payload_query_presets_rels_users_fk FOREIGN KEY (users_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
 -- Name: posts_gallery_items posts_gallery_items_image_id_media_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -12387,5 +12406,5 @@ ALTER TABLE ONLY public.users_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict yWQG2L809bLOHI0O7YKM3fs7ZdeOUfBuhkNQjPwaLJlYTtLRFAK8WwP0zeAmTtp
+\unrestrict 1JcOuHvPB04kDYg0FYztUfTKUTsur6RaSm587zGBYTGf5Ly9RGD9zIj3Q1nnN37
 

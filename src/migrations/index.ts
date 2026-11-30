@@ -24,6 +24,7 @@ import * as migration_20261009_225508_gallery_classic_aspect_ratio from './20261
 import * as migration_20261009_230131_gallery_contain_default from './20261009_230131_gallery_contain_default';
 import * as migration_20261119_031303_add_collection_title_icon from './20261119_031303_add_collection_title_icon';
 import * as migration_20261119_033252_replace_collection_title_icon_weight_with_color from './20261119_033252_replace_collection_title_icon_weight_with_color';
+import * as migration_20261130_025759_add_query_presets from './20261130_025759_add_query_presets';
 
 export const migrations = [
   {
@@ -154,6 +155,11 @@ export const migrations = [
   {
     up: migration_20261119_033252_replace_collection_title_icon_weight_with_color.up,
     down: migration_20261119_033252_replace_collection_title_icon_weight_with_color.down,
-    name: '20261119_033252_replace_collection_title_icon_weight_with_color'
+    name: '20261119_033252_replace_collection_title_icon_weight_with_color',
+  },
+  {
+    up: migration_20261130_025759_add_query_presets.up,
+    down: migration_20261130_025759_add_query_presets.down,
+    name: '20261130_025759_add_query_presets'
   },
 ];
