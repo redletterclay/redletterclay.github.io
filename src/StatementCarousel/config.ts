@@ -24,7 +24,8 @@ export const StatementCarousel: GlobalConfig = {
       label: 'Slides',
       minRows: 1,
       admin: {
-        description: 'Portrait (9:16) images. Upload in order — first image shows first.',
+        description:
+          'Portrait images, shown in a 9:16 frame. Other shapes are cropped to fit — set the focal point on the image (Media → edit image) to choose what stays in view. First image shows first.',
       },
       fields: [
         {

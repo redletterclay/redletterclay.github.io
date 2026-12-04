@@ -42,6 +42,51 @@ async function uploadWithRetry(task: () => Promise<void>, retries = 5): Promise<
   }
 }
 
+/** ImageKit file path (e.g. /redletterclay/foo.jpg) from a stored imagekitUrl
+ * (https://ik.imagekit.io/<endpoint-id>/redletterclay/foo.jpg). */
+function imagekitPathFromUrl(url: string): string | null {
+  try {
+    const parts = new URL(url).pathname.split('/').filter(Boolean)
+    return parts.length > 1 ? '/' + parts.slice(1).map(decodeURIComponent).join('/') : null
+  } catch {
+    return null
+  }
+}
+
+/** Delete a media doc's ImageKit file — unless another media doc still points at the same URL.
+ * Uses the stored imagekitUrl; falls back to <IMAGEKIT_FOLDER>/<filename> for docs without one. */
+async function deleteImagekitFile(
+  payload: any,
+  doc: { id: number | string; imagekitUrl?: string | null; filename?: string | null },
+) {
+  const url = doc.imagekitUrl
+  if (url) {
+    const shared = await payload.count({
+      collection: 'media',
+      where: { and: [{ imagekitUrl: { equals: url } }, { id: { not_equals: doc.id } }] },
+      overrideAccess: true,
+    })
+    if (shared.totalDocs > 0) {
+      payload.logger.info(`ImageKit delete skipped (still used by another media doc): ${url}`)
+      return
+    }
+  }
+  const filePath = url
+    ? imagekitPathFromUrl(url)
+    : doc.filename
+      ? `${IMAGEKIT_FOLDER}/${doc.filename}`
+      : null
+  if (!filePath) return
+  const name = filePath.split('/').pop()!
+  const folder = filePath.slice(0, filePath.lastIndexOf('/')) || '/'
+  const results = (await imagekit.assets.list({ searchQuery: `name = "${name}"`, path: folder })) as any[]
+  const file = results.find((f: any) => f.filePath === filePath)
+  if (file) {
+    await imagekit.files.delete(file.fileId)
+    payload.logger.info(`ImageKit delete: ${file.filePath}`)
+  }
+}
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -63,35 +108,35 @@ export const Media: CollectionConfig = {
     ],
     afterDelete: [
       ({ doc, req }) => {
-        if (!doc.filename) return
-        const docFilename = doc.filename
+        if (!doc.imagekitUrl && !doc.filename) return
         const payload = req.payload
-        // Delete from ImageKit asynchronously — don't block the Payload response
+        // Delete from ImageKit asynchronously — don't block the Payload response.
+        // Goes by the stored URL: replaced files have a unique ImageKit name that differs from doc.filename.
         ;(async () => {
           try {
-            const results = (await imagekit.assets.list({
-              searchQuery: `name = "${docFilename}"`,
-              path: IMAGEKIT_FOLDER,
-            })) as any[]
-            const file = results.find(
-              (f: any) => f.filePath === `${IMAGEKIT_FOLDER}/${docFilename}`,
-            )
-            if (file) {
-              await imagekit.files.delete(file.fileId)
-              payload.logger.info(`ImageKit delete: ${file.filePath}`)
-            }
+            await deleteImagekitFile(payload, doc)
           } catch (err) {
-            payload.logger.warn(`ImageKit delete failed for ${docFilename}: ${err}`)
+            payload.logger.warn(`ImageKit delete failed for ${doc.imagekitUrl || doc.filename}: ${err}`)
           }
         })()
       },
     ],
     afterChange: [
-      ({ doc, req }) => {
+      ({ doc, previousDoc, operation, req }) => {
         // Only upload to ImageKit when a file is actually present (create or file replacement)
         if (!doc.filename) return doc
-        // Skip if ImageKit URL already set (e.g. seeded content being re-saved without new file)
-        if (doc.imagekitUrl) return doc
+
+        // A new file was uploaded over an existing doc ("Replace file" in the admin)
+        const fileReplaced =
+          operation === 'update' &&
+          (Boolean(req.file) ||
+            previousDoc?.filename !== doc.filename ||
+            previousDoc?.filesize !== doc.filesize)
+
+        // Skip if ImageKit URL already set and the file didn't change
+        // (e.g. alt text / focal point edits, or seeded content re-saved)
+        if (doc.imagekitUrl && !fileReplaced) return doc
+        const oldImagekitUrl: string | null = fileReplaced ? previousDoc?.imagekitUrl || null : null
 
         const filePath = path.join(dirname, '../../public/media', doc.filename)
         if (!fs.existsSync(filePath)) return doc
@@ -113,8 +158,9 @@ export const Media: CollectionConfig = {
               file: ikFile,
               fileName: docFilename,
               folder: IMAGEKIT_FOLDER,
-              useUniqueFileName: false,
-              overwriteFile: true,
+              // Replacements get a unique name so the CDN can't serve a cached copy of the old image
+              useUniqueFileName: Boolean(oldImagekitUrl),
+              overwriteFile: !oldImagekitUrl,
             })
             await payload.db.updateOne({
               collection: 'media',
@@ -122,6 +168,11 @@ export const Media: CollectionConfig = {
               data: { imagekitUrl: ikResponse.url },
             })
             payload.logger.info(`ImageKit upload: ${ikResponse.url}`)
+            // The replaced file is left on ImageKit on purpose: cached pages keep pointing at the
+            // old URL until they revalidate, and deleting it would break their images meanwhile.
+            if (oldImagekitUrl && oldImagekitUrl !== ikResponse.url) {
+              payload.logger.info(`ImageKit: replaced ${oldImagekitUrl} (old file kept)`)
+            }
           }).catch((err) => {
             payload.logger.warn(`ImageKit upload failed for ${docFilename} after retries: ${err}`)
           }),

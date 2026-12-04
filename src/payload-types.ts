@@ -256,23 +256,7 @@ export interface Post {
   id: number;
   title: string;
   thumb?: (number | null) | Media;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   description?: string | null;
-  descriptionTwo?: string | null;
   /**
    * Raw markdown body (imported from Jekyll)
    */
@@ -1445,9 +1429,7 @@ export interface FormBlockSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   thumb?: T;
-  content?: T;
   description?: T;
-  descriptionTwo?: T;
   body?: T;
   bodyRich?: T;
   videoYoutube?: T;
@@ -2493,7 +2475,7 @@ export interface EventsCarouselImage {
 export interface StatementCarousel {
   id: number;
   /**
-   * Portrait (9:16) images. Upload in order — first image shows first.
+   * Portrait images, shown in a 9:16 frame. Other shapes are cropped to fit — set the focal point on the image (Media → edit image) to choose what stays in view. First image shows first.
    */
   images?:
     | {

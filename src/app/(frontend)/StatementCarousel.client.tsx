@@ -3,7 +3,8 @@
 
 import React, { useState, useEffect } from 'react'
 
-type Slide = { src: string; alt: string }
+// focalX/focalY come from the Media focal point (0–100, default 50/50) and decide which part survives the 9:16 crop
+type Slide = { src: string; alt: string; focalX?: number; focalY?: number }
 
 export function StatementCarousel({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0)
@@ -36,6 +37,7 @@ export function StatementCarousel({ slides }: { slides: Slide[] }) {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
+            objectPosition: `${slide.focalX ?? 50}% ${slide.focalY ?? 50}%`,
             opacity: i === index ? 1 : 0,
             transition: 'opacity 0.8s ease-in-out',
           }}

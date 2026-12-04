@@ -71,6 +71,9 @@ export default buildConfig({
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
   db: postgresAdapter({
+    // Schema changes go through migrations only (see .claude/skills/payload/SKILL.md).
+    // Dev-mode push hangs the containerized dev server on an unanswerable data-loss prompt.
+    push: false,
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },

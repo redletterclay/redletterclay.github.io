@@ -45,12 +45,17 @@ export default async function HomePage() {
   const hasActiveProducts = activeProductsCountRes.totalDocs > 0
   const showShopSection = storeOpen && hasActiveProducts
 
-  const statementSlides: { src: string; alt: string }[] = (
+  const statementSlides: { src: string; alt: string; focalX?: number; focalY?: number }[] = (
     (statementCarouselRes as any)?.images ?? []
   )
     .map((row: any) =>
       row.image && typeof row.image === 'object'
-        ? { src: row.image.url, alt: row.alt || row.image.alt || '' }
+        ? {
+            src: row.image.url,
+            alt: row.alt || row.image.alt || '',
+            focalX: row.image.focalX ?? undefined,
+            focalY: row.image.focalY ?? undefined,
+          }
         : null,
     )
     .filter(Boolean)

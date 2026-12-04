@@ -5,9 +5,9 @@
 - In Lexical node objects, always use `as const` on `format` and `direction` fields — e.g. `format: '' as const`, `direction: 'ltr' as const`. Without `as const`, TypeScript widens `''` to `string`, which fails Payload's strict union type check and breaks the build.
 
 ## Migration Rules
-- Dev mode auto-pushes schema changes to the database immediately. By the time `npx payload migrate` runs, the changes already exist and the migration will fail with "already exists" errors.
-- After generating a migration with `migrate:create`, always replace the `up` function body with a single comment: `// Already applied via dev mode push — no-op` before telling the user to run `migrate`.
-- Keep the `down` function intact so rollbacks still work.
+- Dev-mode schema push is OFF (`push: false` in `src/payload.config.ts`). Every schema change must be applied with `migrate:create` + `migrate`, run inside the `redletterclay-app-1` container. Follow the Schema Change Checklist in `.claude/skills/payload/SKILL.md`.
+- Keep the generated `up` and `down` SQL as-is. (Migrations up to `20261203_193401_remove_posts_content` have no-op `up`s from the old push workflow — leave them.)
+- Never turn `push` back on, and never `git stash`/checkout schema files while the dev container is running.
 
 ## JSX Editing Rules
 - Always read the file and check for existing `className`, props, and attributes before editing JSX elements.

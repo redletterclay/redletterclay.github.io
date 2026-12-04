@@ -17,6 +17,7 @@ import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { ScrollReveal } from '@/components/ScrollReveal.client'
 import { marked } from 'marked'
 import RichText from '@/components/RichText'
 import { Last4Events } from '@/components/UpcomingEvents/Last4Events'
@@ -80,7 +81,7 @@ export default async function JournalPost({ params: paramsPromise }: Args) {
       {/* Body content — bodyRich (Lexical) takes priority over legacy markdown body */}
       {bodyRich ? (
         <div className="container" style={{ paddingTop: '2.5rem', paddingBottom: '1rem' }}>
-          <div style={{ maxWidth: '48rem', margin: '0 auto' }}>
+          <div style={{ maxWidth: '56rem' }}>
             <div className="journal-body" style={{ fontFamily: 'var(--font-body)', fontSize: '1.4rem', lineHeight: '2.1rem' }}>
               <RichText data={bodyRich} enableGutter={false} enableProse={false} />
             </div>
@@ -88,7 +89,7 @@ export default async function JournalPost({ params: paramsPromise }: Args) {
         </div>
       ) : body && body.trim() ? (
         <div className="container" style={{ paddingTop: '2.5rem', paddingBottom: '1rem' }}>
-          <div style={{ maxWidth: '48rem', margin: '0 auto' }}>
+          <div style={{ maxWidth: '56rem' }}>
             <div
               className="journal-body"
               style={{ fontFamily: 'var(--font-body)', fontSize: '1.4rem', lineHeight: '2.1rem' }}
@@ -111,23 +112,36 @@ export default async function JournalPost({ params: paramsPromise }: Args) {
       {gallery && gallery.length > 0 && (
         <div className="container" style={{ paddingTop: '1rem' }}>
           {gallery.map((section: any, si: number) => (
+            // Same fade-in + stagger as /gallery (GalleryRows)
+            <ScrollReveal key={si} delay={(si % 3) * 120}>
             <div
-              key={si}
               style={{
                 display: 'flex',
                 gap: '0.75rem',
                 marginBottom: '0.75rem',
                 flexWrap: 'wrap',
+                alignItems: 'flex-start',
+                justifyContent: 'center',
               }}
             >
               {section.items?.map((item: any, ii: number) => {
                 const img = item.image && typeof item.image !== 'string' ? item.image : null
                 if (!img) return null
+                // Justified rows: flex-grow = aspect ratio, so every image in a row gets the same height
+                const ar = img.width && img.height ? img.width / img.height : 1
                 return (
                   <div
                     key={ii}
-                    className="bento-item"
-                    style={{ flex: '1 1 300px', minHeight: '200px' }}
+                    className="bento-item post-gallery-item"
+                    style={
+                      {
+                        '--ar': ar,
+                        // Only a lone portrait image gets a width cap (keeps it ~750px high); everything else fills the row
+                        ...(ar < 1 && section.items.length === 1
+                          ? { '--maxw': `${Math.round(750 * ar)}px` }
+                          : {}),
+                      } as React.CSSProperties
+                    }
                   >
                     <a
                       href={img.url}
@@ -139,8 +153,10 @@ export default async function JournalPost({ params: paramsPromise }: Args) {
                       <img
                         src={img.url}
                         alt={item.alt || item.title || img.alt || ''}
+                        width={img.width || undefined}
+                        height={img.height || undefined}
                         className="cursor-zoom"
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        style={{ width: '100%', height: 'auto', display: 'block' }}
                       />
                     </a>
                     {item.title && (
@@ -153,6 +169,7 @@ export default async function JournalPost({ params: paramsPromise }: Args) {
                 )
               })}
             </div>
+            </ScrollReveal>
           ))}
         </div>
       )}

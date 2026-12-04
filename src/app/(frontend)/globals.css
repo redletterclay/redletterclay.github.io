@@ -241,6 +241,10 @@ li { margin-bottom: 0.5rem; }
 .journal-body ol { list-style-type: decimal; padding-left: 1.5rem; }
 .journal-body ul ul { list-style-type: circle; }
 .journal-body ul ul ul { list-style-type: square; }
+.journal-body a:link,
+.journal-body a:visited { color: var(--color-rlc-1); }
+.journal-body a:hover,
+.journal-body a:focus { color: var(--color-rlc-7); }
 
 h1 {
   font-family: var(--font-heading);
@@ -988,6 +992,18 @@ a.ul {
   .bento-overlay { display: none; }
   .bento-item { min-height: 250px; }
   .flex-2, .flex-1, .flex-3 { min-width: 100%; min-height: 250px; }
+}
+
+/* Journal post gallery: justified rows (equal height per row, no cropping), 1 column on mobile.
+   --ar (width/height) is set inline per item; a lone portrait item also gets --maxw so it stays ~750px high. */
+.bento-item.post-gallery-item {
+  flex: var(--ar, 1) 1 0%;
+  max-width: var(--maxw, none);
+  min-height: 0;
+}
+.bento-item.post-gallery-item img { max-height: none; }
+@media (max-width: 768px) {
+  .bento-item.post-gallery-item { flex: 0 0 100%; max-width: 100%; }
 }
 
 /* ─── Blockquotes ─────────────────────────────────────────────────────────── */

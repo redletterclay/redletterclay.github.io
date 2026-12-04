@@ -3,7 +3,7 @@ import React from 'react'
 import type { Post } from '@/payload-types'
 
 export const PostHero: React.FC<{ post: Post }> = ({ post }) => {
-  const { category, thumb, publishedAt, title, description, descriptionTwo } = post as any
+  const { category, thumb, publishedAt, title, description } = post as any
 
   const thumbMedia = thumb && typeof thumb !== 'string' ? thumb : null
 
@@ -25,14 +25,9 @@ export const PostHero: React.FC<{ post: Post }> = ({ post }) => {
 
         {/* Description + thumb — 2 col */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', paddingBottom: '1rem' }}>
-          {(description || descriptionTwo) && (
+          {description && (
             <div style={{ flex: '7 1 280px', color: 'white' }}>
-              {description && (
-                <div dangerouslySetInnerHTML={{ __html: description }} />
-              )}
-              {descriptionTwo && (
-                <div dangerouslySetInnerHTML={{ __html: descriptionTwo }} />
-              )}
+              <div dangerouslySetInnerHTML={{ __html: description }} />
             </div>
           )}
 
