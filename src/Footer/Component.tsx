@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import type { Newsletter } from '@/payload-types'
+import { newestIssue } from '@/Newsletter/sentOrder'
 import { SubscribeButton } from './SubscribeButton'
 
 export async function Footer() {
@@ -9,9 +10,8 @@ export async function Footer() {
   try {
     const newsletterData = await getCachedGlobal('newsletter', 1)() as Newsletter
     const issues = newsletterData?.issues
-    if (Array.isArray(issues) && issues.length > 0) {
-      latestNewsletter = issues[0] as { name?: string | null; url?: string | null }
-    }
+    // Newest by MailerLite ID, so the saved list order (e.g. sorted oldest-first in the admin) doesn't matter
+    if (Array.isArray(issues)) latestNewsletter = newestIssue(issues)
   } catch {
     // newsletter global may not exist yet
   }

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict LVgbxffde4KnjLfyNR5tFd7lPsjkhkxVC2VeNh6Vc2KXBl8KaprwhGWyjS8ZkJz
+\restrict IcqZxzHCW17wH31nWFEmo7n6CEJreJ5xfBAK4MJWdh9gCxjcSVeEZ8zFePld6bk
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -5564,16 +5564,17 @@ COPY public.newsletter (id, updated_at, created_at) FROM stdin;
 --
 
 COPY public.newsletter_issues (_order, _parent_id, id, name, url) FROM stdin;
-1	1	6ada52c454fa9260bf80598b	 Mark your calendar for the Chicago Pottery Market (Holiday Edition)	https://preview.mailerlite.io/preview/1180415/emails/202043795415500318
-2	1	6a8f5ea57560c20f91ed73ec	 Thalia Hall Free For All: Pottery, free music & more Saturday, August 29th	https://preview.mailerlite.io/preview/1180415/emails/196427918664009349
-3	1	6a68dca2ecb62d01c2e71e0d	 Wicker Park Pottery Pop-Up	https://preview.mailerlite.io/preview/1180415/emails/192529686281061445
-4	1	6a1872587f2b5faa56fbbf55	 This Weekend — The Chicago Pottery Market! 50 vendors, all handmade pottery	https://preview.mailerlite.io/preview/1180415/emails/188726753732069021
-5	1	69f500001558293d9f08123c	Shop Mothers Day + The Chicago Pottery Market	https://preview.mailerlite.io/preview/1180415/emails/186098830926677956
-6	1	69b99b2daa9ac96a311211d1	2025 Holiday Markets » Bridgeport & West Loop Venues	https://preview.mailerlite.io/emails/webview/1180415/173072140190352712
-7	1	69b99b2daa9ac96a311211d2	Put a Lid on It Exhibition @ Belger Arts Center (St Louis, MO)	https://preview.mailerlite.io/emails/webview/1180415/165915421823731444
-8	1	69b99b2daa9ac96a311211d3	Oddball Market @ Thalia Hall Block Party (Pilsen, Chicago)	https://preview.mailerlite.io/preview/1180415/emails/163272327241402286
-9	1	69b99b2daa9ac96a311211d4	New Store Partnership - Northside Cutlery (Lincoln Square, Chicago)	https://preview.mailerlite.io/preview/1180415/emails/146465753395102952
-10	1	69b99b2daa9ac96a311211d5	New Store Partnership - Spilt Milk Pastry (Oak Park, Chicago)	https://preview.mailerlite.io/preview/1180415/emails/147339301509662186
+1	1	69b99b2daa9ac96a311211d4	New Store Partnership - Northside Cutlery (Lincoln Square, Chicago)	https://preview.mailerlite.io/preview/1180415/emails/146465753395102952
+2	1	69b99b2daa9ac96a311211d5	New Store Partnership - Spilt Milk Pastry (Oak Park, Chicago)	https://preview.mailerlite.io/preview/1180415/emails/147339301509662186
+3	1	69b99b2daa9ac96a311211d3	Oddball Market @ Thalia Hall Block Party (Pilsen, Chicago)	https://preview.mailerlite.io/preview/1180415/emails/163272327241402286
+4	1	69b99b2daa9ac96a311211d2	Put a Lid on It Exhibition @ Belger Arts Center (St Louis, MO)	https://preview.mailerlite.io/emails/webview/1180415/165915421823731444
+5	1	69b99b2daa9ac96a311211d1	2025 Holiday Markets » Bridgeport & West Loop Venues	https://preview.mailerlite.io/emails/webview/1180415/173072140190352712
+6	1	69f500001558293d9f08123c	Shop Mothers Day + The Chicago Pottery Market	https://preview.mailerlite.io/preview/1180415/emails/186098830926677956
+7	1	6a1872587f2b5faa56fbbf55	 This Weekend — The Chicago Pottery Market! 50 vendors, all handmade pottery	https://preview.mailerlite.io/preview/1180415/emails/188726753732069021
+8	1	6a68dca2ecb62d01c2e71e0d	 Wicker Park Pottery Pop-Up	https://preview.mailerlite.io/preview/1180415/emails/192529686281061445
+9	1	6a8f5ea57560c20f91ed73ec	 Thalia Hall Free For All: Pottery, free music & more Saturday, August 29th	https://preview.mailerlite.io/preview/1180415/emails/196427918664009349
+10	1	6ada52c454fa9260bf80598b	 Mark your calendar for the Chicago Pottery Market (Holiday Edition)	https://preview.mailerlite.io/preview/1180415/emails/202043795415500318
+11	1	6b149b0ce2dd27289a108040	 My Final Markets of the Year	https://preview.mailerlite.io/emails/webview/1180415/206057490019779793?signature=4cb4ea88a8ea14b6fdeea5369eed866d3ad89eaa3df35d13131b0bbec9b07fe3
 \.
 
 
@@ -7874,14 +7875,14 @@ SELECT pg_catalog.setval('public.payload_kv_id_seq', 1, false);
 -- Name: payload_locked_documents_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 875, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 876, true);
 
 
 --
 -- Name: payload_locked_documents_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1556, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1557, true);
 
 
 --
@@ -12545,5 +12546,5 @@ ALTER TABLE ONLY public.users_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict LVgbxffde4KnjLfyNR5tFd7lPsjkhkxVC2VeNh6Vc2KXBl8KaprwhGWyjS8ZkJz
+\unrestrict IcqZxzHCW17wH31nWFEmo7n6CEJreJ5xfBAK4MJWdh9gCxjcSVeEZ8zFePld6bk
 

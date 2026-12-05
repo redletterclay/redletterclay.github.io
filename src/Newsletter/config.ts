@@ -9,6 +9,16 @@ export const Newsletter: GlobalConfig = {
   },
   fields: [
     {
+      // Sort buttons only: a UI field stores nothing, so no migration
+      name: 'sortIssues',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '@/Newsletter/SortIssues#SortIssues',
+        },
+      },
+    },
+    {
       name: 'issues',
       type: 'array',
       fields: [
