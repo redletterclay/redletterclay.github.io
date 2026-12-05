@@ -9,6 +9,7 @@ import { ShopTagFilter } from '../../../ShopTagFilter'
 import { ShopStockChecker } from '../../../ShopStockChecker.client'
 import { ProductCard } from '@/components/ProductCard'
 import { ShopPagination } from '../../../ShopPagination'
+import { ShopSortFilter } from '../../../ShopSortFilter'
 import { PricingNote } from '@/components/PricingNote'
 import { getAvailableShopTags } from '@/utilities/getAvailableShopTags'
 
@@ -48,7 +49,9 @@ export default async function ShopCategoryPageN({ params: paramsPromise }: Args)
   return (
     <main style={{ overflowX: 'hidden' }}>
       <ShopStockChecker />
-      <ShopTagFilter current={category} availableTags={availableTags} />
+      <ShopTagFilter current={category} availableTags={availableTags}>
+        <ShopSortFilter category={category} />
+      </ShopTagFilter>
       <PricingNote />
 
       <div className="container-fluid" style={{ padding: '0 0.5rem' }}>

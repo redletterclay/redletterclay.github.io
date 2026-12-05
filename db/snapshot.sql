@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict RwLu3wX2whedeNutaG13dkOkr1xLFxlL4aVWJxCYxWhgPemEZW0yPkmpIlkATN7
+\restrict LVgbxffde4KnjLfyNR5tFd7lPsjkhkxVC2VeNh6Vc2KXBl8KaprwhGWyjS8ZkJz
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -6028,7 +6028,7 @@ COPY public.products (id, admin_title, sku, title, name, price, featured, thumb_
 154	M-0081-PUR — Mug	M-0081-PUR	Mug - Purple glaze over terracotta slip	Mug	55	f	933	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.9	4.75	453	20.4	electric-6	t	t	2026-11-30 04:41:27.009+00	2026-11-30 04:23:24.714+00	b0k29	\N	\N	\N	\N	t
 137	B-0013-PUR — Berry Bowl	B-0013-PUR	Stoneware Berry Bowl - Glacial Blue on Black Slip	Berry Bowl	55	f	844	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "left", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A small berry bowl for rinsing fresh fruit and vegetables, complete with handbuilt handles. Perfect for spring mornings and summer gatherings. Also serves as a great display bowl for your citrus on your countertop when not in use.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "left", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Durable stoneware is made to last a lifetime — bringing beauty, balance, and intention to the meals you return to every day.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	6	2.8	607	\N	electric-6	t	t	2026-12-05 15:10:38.437+00	2026-11-05 02:09:22.828+00	b0kr	8.5	\N	\N	\N	t
 96	M-0050-PUR — Mug	M-0050-PUR	Mug - Purple glaze over black Slip	Mug	55	f	646	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and handle design give the form a distinctive silhouette while maintaining a comfortable grip in hand. Glazed in a glacial purplish blue over a black slip.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4.25	387	17	electric-6	t	t	2026-12-05 15:10:47.896+00	2026-10-12 23:03:16.785+00	b0l	\N	\N	\N	\N	t
-155	M-0082-PUR — Mug	M-0082-PUR	Mug - Purple glaze over terracotta slip	Mug	55	f	938	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	4.25	416	30	electric-6	f	f	2026-12-05 21:26:53.211+00	2026-11-30 04:39:29.248+00	b0k2e	\N	\N	\N	\N	t
+155	M-0082-PUR — Mug	M-0082-PUR	Mug - Purple glaze over terracotta slip	Mug	55	f	938	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	4.25	416	16	electric-6	f	f	2026-12-05 22:16:31.609+00	2026-11-30 04:39:29.248+00	b0k2e	\N	\N	\N	\N	t
 156	M-0083-PUR — Mug	M-0083-PUR	Mug - Glacial blue over brown slip	Mug	55	f	943	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4.2	414	15.2	electric-6	t	t	2026-11-30 04:50:58.894+00	2026-11-30 04:50:42.717+00	b0kei	\N	\N	\N	\N	t
 103	M-0057-BLU — Mug	M-0057-BLU	Carved Stoneware Mug - Turquoise	Mug	55	f	682	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4.25	410	17	electric-6	t	t	2026-12-05 15:12:16.291+00	2026-10-14 00:40:23.433+00	b0q	\N	\N	\N	\N	t
 \.
@@ -6682,13 +6682,9 @@ COPY public.products_images (_order, _parent_id, id, image_id) FROM stdin;
 2	146	6b0cda695398da537ccd087d	889
 3	146	6b0cda6d5398da537ccd087f	890
 4	157	6b141b8ab3615c4a6978dd39	955
-1	155	6b0cfdd37b265b9f67178915	934
-2	155	6b0cfddb7b265b9f67178917	935
 1	147	6b0cdd031b8b9b962e27085e	892
 2	147	6b0cdd091b8b9b962e270860	893
 3	147	6b0cdd0d1b8b9b962e270862	894
-3	155	6b0cfddf7b265b9f67178919	936
-4	155	6b0cfde27b265b9f6717891b	937
 1	159	6b1420eb45671274865b963b	965
 2	159	6b1420f045671274865b963d	966
 3	159	6b1420f445671274865b963f	967
@@ -6711,10 +6707,14 @@ COPY public.products_images (_order, _parent_id, id, image_id) FROM stdin;
 1	161	6b1427fab3615c4a6978dd4b	975
 2	161	6b1427f5b3615c4a6978dd49	974
 3	161	6b142800b3615c4a6978dd4d	976
+1	155	6b0cfdd37b265b9f67178915	934
 1	150	6b0ce7ef1b8b9b962e270872	905
 2	150	6b0ce7f51b8b9b962e270874	906
 3	150	6b0ce7fa1b8b9b962e270876	907
 4	150	6b0ce7fe1b8b9b962e270878	908
+2	155	6b0cfddb7b265b9f67178917	935
+3	155	6b0cfddf7b265b9f67178919	936
+4	155	6b0cfde27b265b9f6717891b	937
 1	151	6b0ceb901b8b9b962e27087a	910
 2	151	6b0ceb951b8b9b962e27087c	911
 3	151	6b0ceb991b8b9b962e27087e	912
@@ -7282,10 +7282,6 @@ COPY public.products_rels (id, "order", parent_id, path, products_id) FROM stdin
 2501	3	103	relatedProducts	115
 2502	4	103	relatedProducts	119
 2509	1	157	relatedProducts	158
-2511	1	155	relatedProducts	153
-2512	2	155	relatedProducts	139
-2513	3	155	relatedProducts	138
-2514	4	155	relatedProducts	154
 2515	1	159	relatedProducts	160
 2516	2	159	relatedProducts	115
 2517	3	159	relatedProducts	111
@@ -7297,6 +7293,10 @@ COPY public.products_rels (id, "order", parent_id, path, products_id) FROM stdin
 2523	2	161	relatedProducts	140
 2524	3	161	relatedProducts	102
 2525	4	161	relatedProducts	115
+2526	1	155	relatedProducts	153
+2527	2	155	relatedProducts	139
+2528	3	155	relatedProducts	138
+2529	4	155	relatedProducts	154
 \.
 
 
@@ -7453,6 +7453,7 @@ COPY public.products_tags ("order", parent_id, value, id) FROM stdin;
 1	154	drink	1333
 1	156	drink	1335
 1	132	display	1265
+1	155	drink	1375
 1	110	display	1296
 1	109	display	1198
 1	114	display	1199
@@ -7472,7 +7473,6 @@ COPY public.products_tags ("order", parent_id, value, id) FROM stdin;
 1	103	drink	1364
 1	139	eat	1365
 1	157	drink	1368
-1	155	drink	1370
 1	159	store	1371
 1	158	drink	1372
 1	160	store	1373
@@ -7951,14 +7951,14 @@ SELECT pg_catalog.setval('public.products_id_seq', 161, true);
 -- Name: products_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.products_rels_id_seq', 2525, true);
+SELECT pg_catalog.setval('public.products_rels_id_seq', 2529, true);
 
 
 --
 -- Name: products_tags_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.products_tags_id_seq', 1374, true);
+SELECT pg_catalog.setval('public.products_tags_id_seq', 1375, true);
 
 
 --
@@ -12545,5 +12545,5 @@ ALTER TABLE ONLY public.users_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict RwLu3wX2whedeNutaG13dkOkr1xLFxlL4aVWJxCYxWhgPemEZW0yPkmpIlkATN7
+\unrestrict LVgbxffde4KnjLfyNR5tFd7lPsjkhkxVC2VeNh6Vc2KXBl8KaprwhGWyjS8ZkJz
 

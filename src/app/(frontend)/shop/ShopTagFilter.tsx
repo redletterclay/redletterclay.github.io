@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import type React from 'react'
 
 const SHOP_TAGS = ['display', 'drink', 'eat', 'plant', 'pour', 'store'] as const
 
@@ -9,9 +10,11 @@ interface Props {
   current?: string | string[]
   /** Tags with at least one active product. Tags not in this list are hidden from the nav. */
   availableTags: string[]
+  /** Optional second row (e.g. sort pills), shown under the tag filter on mobile and desktop. */
+  children?: React.ReactNode
 }
 
-export function ShopTagFilter({ current, availableTags }: Props) {
+export function ShopTagFilter({ current, availableTags, children }: Props) {
   const currentTags = Array.isArray(current) ? current : current ? [current] : []
   const allActive = currentTags.length === 0
   const isActive = (tag: string) => currentTags.includes(tag)
@@ -99,6 +102,8 @@ export function ShopTagFilter({ current, availableTags }: Props) {
           ))}
         </select>
       </div>
+
+      {children}
     </div>
   )
 }

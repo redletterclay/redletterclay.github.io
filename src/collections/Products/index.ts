@@ -224,6 +224,9 @@ export const Products: CollectionConfig<'products'> = {
           revalidatePath('/')
           revalidatePath('/shop')
           revalidatePath('/shop/[category]', 'page')
+          revalidatePath('/shop/[category]/p/[pageNumber]', 'page')
+          revalidatePath('/shop/[category]/[sort]', 'page')
+          revalidatePath('/shop/[category]/[sort]/p/[pageNumber]', 'page')
         }
         return doc
       },
