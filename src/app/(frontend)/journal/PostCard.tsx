@@ -2,8 +2,9 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { ScrollReveal } from '@/components/ScrollReveal.client'
 
-export function PostCard({ post, priority }: { post: any; priority?: boolean }) {
+export function PostCard({ post, priority, index = 0 }: { post: any; priority?: boolean; index?: number }) {
   const thumb = post.thumb && typeof post.thumb !== 'string' ? post.thumb : null
   const youtubeThumbnail = !thumb && post.videoYoutube
     ? `https://i.ytimg.com/vi/${post.videoYoutube}/maxresdefault.jpg`
@@ -21,6 +22,8 @@ export function PostCard({ post, priority }: { post: any; priority?: boolean }) 
       className="journal-post-card card"
       style={{ width: '100%', maxWidth: '420px', flex: '0 0 auto', padding: '0.75rem', marginBottom: '0.5rem' }}
     >
+      {/* Same scroll fade-up + left-to-right stagger as /gallery */}
+      <ScrollReveal delay={(index % 3) * 120}>
       <div style={{ padding: '0.75rem 0.75rem 0.5rem' }}>
         <Link href={`/journal/${post.category}/${post.slug}`}>
           {thumb ? (
@@ -30,7 +33,7 @@ export function PostCard({ post, priority }: { post: any; priority?: boolean }) 
               width={thumb.width || 800}
               height={thumb.height || 600}
               priority={priority}
-              className="shadow-fc7 animate__animated animate__jackInTheBox"
+              className="shadow-fc7"
               style={{
                 width: '100%',
                 height: 'auto',
@@ -45,7 +48,7 @@ export function PostCard({ post, priority }: { post: any; priority?: boolean }) 
               <img
                 src={youtubeThumbnail}
                 alt={post.title}
-                className="shadow-fc7 animate__animated animate__jackInTheBox"
+                className="shadow-fc7"
                 style={{
                   width: '100%',
                   height: 'auto',
@@ -60,7 +63,6 @@ export function PostCard({ post, priority }: { post: any; priority?: boolean }) 
             </div>
           ) : (
             <div
-              className="animate__animated animate__jackInTheBox"
               style={{
                 aspectRatio: '4/3',
                 background: '#FFEEEF',
@@ -75,12 +77,12 @@ export function PostCard({ post, priority }: { post: any; priority?: boolean }) 
               <i className="fa-solid fa-image" style={{ fontSize: '3rem', color: '#c12121', opacity: 0.3 }} aria-hidden="true" />
             </div>
           )}
-          <h2 className="animate__animated animate__flipInX" style={{ margin: '0 0 0.5rem', letterSpacing: 0 }}>
+          <h2 style={{ margin: '0 0 0.5rem', letterSpacing: 0 }}>
             <i className="fa-solid fa-newspaper fc-1" style={{ marginRight: '0.5rem' }} aria-hidden="true" />
             {post.title}
           </h2>
         </Link>
-        <div className="animate__animated animate__flipInX animate__delay-1s" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           {post.category && (
             <h6 style={{ fontSize: '1.1rem', opacity: 0.75, margin: 0 }} className="fc-6">
               <Link href={`/journal/${post.category}`} style={{ textDecoration: 'none', color: 'inherit' }}>
@@ -96,6 +98,7 @@ export function PostCard({ post, priority }: { post: any; priority?: boolean }) 
           )}
         </div>
       </div>
+      </ScrollReveal>
     </div>
   )
 }

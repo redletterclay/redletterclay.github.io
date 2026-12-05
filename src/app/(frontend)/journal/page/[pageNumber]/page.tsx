@@ -49,7 +49,7 @@ export default async function JournalPageN({ params: paramsPromise }: Args) {
       <div className="container">
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 0, paddingTop: '1.5rem' }}>
           {posts.docs.map((post: any, i: number) => (
-            <PostCard key={post.id} post={post} priority={i < 4} />
+            <PostCard key={post.id} post={post} priority={i < 4} index={i} />
           ))}
         </div>
 
