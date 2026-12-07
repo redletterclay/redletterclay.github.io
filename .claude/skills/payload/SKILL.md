@@ -60,12 +60,15 @@ src/
 ├── migrations/                # Auto-generated — run via `npx payload migrate`
 └── plugins/index.ts           # Redirects, nested-docs, SEO, form-builder, search
 scripts/
-├── seed-announcement.ts
-├── seed-links.ts
-├── seed-stockists.ts
-├── reseed.ts
-└── (others)
+├── build-static.sh            # Static build, run by the deploy workflow
+├── dump-db.sh                 # Refresh db/snapshot.sql for CI
+├── bulk-add-media.ts          # Bulk-upload ./uploads-pending/ to Media
+├── sync-active-from-stock.ts  # Archive sold products (stock 0 → active off); --dry-run, --both
+├── generate-catalog.ts        # Catalog PDF
+└── generate-inventory-csv.ts  # In-stock inventory CSV
 ```
+
+The old Jekyll import and one-time fix/seed scripts were removed on 2026-12-07 (the Jekyll source files no longer exist). They're in git history if ever needed.
 
 ---
 
@@ -90,9 +93,9 @@ In any Lexical node object (seed scripts, test data, anywhere), `format` and `di
 
 This applies to **every** node in the tree: root, paragraph, heading, text, list, listitem, etc.
 
-### 2. Keep seed scripts in sync with field types
+### 2. Keep data scripts in sync with field types
 
-When a field changes to Lexical `richText`, update **all** seed scripts that write to that field. Check `scripts/` for any that reference the field by name.
+When a field changes to Lexical `richText`, update **all** scripts that write to that field. Check `scripts/` and `src/endpoints/seed/` for any that reference the field by name.
 
 ### 3. Never edit `payload-types.ts`
 
@@ -212,16 +215,15 @@ Defined in `src/plugins/index.ts` and registered in `payload.config.ts`:
 
 ---
 
-## Running Seed Scripts
+## Running Data Scripts
+
+Run them inside the app container, which has the right `DATABASE_URL` and secrets:
 
 ```bash
-# Example — always pass PAYLOAD_SECRET and DATABASE_URL
-PAYLOAD_SECRET=redletterclay \
-DATABASE_URL=postgresql://payload:password@localhost:5432/payload \
-npx tsx scripts/seed-stockists.ts
+docker exec redletterclay-app-1 npx tsx scripts/<script>.ts
 ```
 
-When writing seed scripts:
+When writing data scripts:
 - Import and use the Payload local API (`getPayload({ config })`)
 - Pass `{ overrideAccess: true }` so seeds bypass access control
 - Pass `context: { disableRevalidate: true }` to skip ISR during seeding
@@ -248,11 +250,9 @@ Migrations live in `src/migrations/` with real `up` and `down` SQL. Commit the `
    - **Rename prompt:** if a field is removed and another added in the same change, drizzle-kit asks "created or renamed from another column?". Piped input doesn't work — use `expect` (see below).
 3. `migrate`.
 4. `generate:types`.
-5. Update seed scripts that write the field (Lexical rules above).
+5. Update scripts that write the field (Lexical rules above).
 6. Verify: `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/` and the affected page return 200.
 7. Remind the user that the live site builds from `db/snapshot.sql` — run `scripts/dump-db.sh` and commit it when the data/schema should ship.
-
-Do **not** run `scripts/reseed.ts` for schema changes — it truncates posts, products, media, events, gallery and search and re-imports from Jekyll, wiping everything added in the admin since.
 
 ```
 expect -c '

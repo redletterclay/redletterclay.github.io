@@ -1,84 +1,91 @@
 #!/usr/bin/env npx tsx
 /**
- * Set active=false on any product with stock=0, active=true if stock>0.
+ * Archive sold products: uncheck `active` on any product whose live warehouse stock is 0.
+ * By default it never checks `active`, so products you archived by hand stay archived
+ * even when the warehouse still lists them as in stock.
+ *
  * Run inside the container:
- *   docker compose exec app npx tsx scripts/sync-active-from-stock.ts
+ *   docker compose exec app npx tsx scripts/sync-active-from-stock.ts             # sold-only (default)
+ *   docker compose exec app npx tsx scripts/sync-active-from-stock.ts --dry-run   # list changes, save nothing
+ *   docker compose exec app npx tsx scripts/sync-active-from-stock.ts --both      # also re-activate stock > 0
+ *
+ * --both is the old behavior: it makes `active` match stock in both directions, which will
+ * put archived products back in the shop if the warehouse says they're in stock.
  */
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
+import { fetchWarehouseStock } from '../src/utilities/warehouseStock'
 
-const STOCK_API =
-  'https://faas-nyc1-2ef2e6cc.doserverless.co/api/v1/web/fn-02bd4a9b-cb71-49b3-966d-654becd1fccd/default/GetProducts'
-
-async function fetchStockMap(): Promise<Map<string, number>> {
-  const map = new Map<string, number>()
-  let page = 1
-  for (;;) {
-    const url = new URL(STOCK_API)
-    url.searchParams.set('page', `${page}`)
-    const res = await fetch(url.toString())
-    if (!res.ok) break
-    const body = await res.json()
-    for (const { id, stock } of body.items) map.set(String(id), stock)
-    if (body.finished) break
-    page += 1
-  }
-  return map
-}
+const args = new Set(process.argv.slice(2))
+const BOTH = args.has('--both')
+const DRY_RUN = args.has('--dry-run')
 
 async function main() {
   const payload = await getPayload({ config })
 
+  payload.logger.info(
+    `Mode: ${BOTH ? 'both directions (--both)' : 'sold-only'}${DRY_RUN ? ', dry run (nothing will be saved)' : ''}`,
+  )
+
+  payload.logger.info('Fetching stock data...')
+  const stockMap = await fetchWarehouseStock()
+  if (!stockMap || stockMap.size === 0) {
+    payload.logger.error('Could not reach the warehouse stock API (or it returned nothing). No changes made.')
+    process.exit(1)
+  }
+  payload.logger.info(`Stock map: ${stockMap.size} entries`)
+
   payload.logger.info('Fetching all products...')
   const result = await payload.find({
     collection: 'products',
-    limit: 1000,
     depth: 0,
     pagination: false,
     overrideAccess: true,
   })
 
-  payload.logger.info('Fetching stock data...')
-  const stockMap = await fetchStockMap()
-  payload.logger.info(`Stock map: ${stockMap.size} entries`)
-
   let activated = 0
   let deactivated = 0
-  let skipped = 0
+  let notInStockApi = 0
 
   for (const product of result.docs as any[]) {
     const stock = stockMap.get(product.sku)
 
     if (stock === undefined) {
       payload.logger.info(`  SKU not in stock API, skipping: ${product.sku}`)
-      skipped++
+      notInStockApi++
       continue
     }
 
-    const shouldBeActive = stock > 0
-    if (product.active === shouldBeActive) {
-      skipped++
-      continue
+    const sold = stock <= 0
+    let next: boolean | null = null
+    if (sold && product.active) next = false
+    else if (!sold && !product.active && BOTH) next = true
+    if (next === null) continue
+
+    if (!DRY_RUN) {
+      await payload.update({
+        collection: 'products',
+        id: product.id,
+        data: { active: next },
+        overrideAccess: true,
+        context: { disableRevalidate: true },
+      })
     }
 
-    await payload.update({
-      collection: 'products',
-      id: product.id,
-      data: { active: shouldBeActive },
-      overrideAccess: true,
-      context: { disableRevalidate: true },
-    })
-
-    if (shouldBeActive) {
-      payload.logger.info(`  Activated: ${product.sku} (stock=${stock})`)
-      activated++
-    } else {
-      payload.logger.info(`  Deactivated: ${product.sku} (stock=${stock})`)
-      deactivated++
-    }
+    const verb = DRY_RUN ? (next ? 'Would activate' : 'Would deactivate') : next ? 'Activated' : 'Deactivated'
+    payload.logger.info(`  ${verb}: ${product.sku} (stock=${stock})`)
+    if (next) activated++
+    else deactivated++
   }
 
-  payload.logger.info(`Done. Activated: ${activated}, Deactivated: ${deactivated}, Skipped: ${skipped}`)
+  const summary = BOTH
+    ? `Activated: ${activated}, Deactivated: ${deactivated}`
+    : `Deactivated: ${deactivated}`
+  payload.logger.info(
+    `Done${DRY_RUN ? ' (dry run, nothing saved)' : ''}. ${summary}, Not in stock API: ${notInStockApi}, Unchanged: ${
+      result.docs.length - activated - deactivated - notInStockApi
+    }`,
+  )
   process.exit(0)
 }
 

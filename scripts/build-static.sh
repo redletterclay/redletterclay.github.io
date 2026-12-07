@@ -15,6 +15,8 @@ SHOP_PAGINATED_DIR="$FRONTEND_DIR/shop/p"
 SHOP_PAGINATED_TMP="$FRONTEND_DIR/shop/_p-disabled"
 SHOP_CAT_PAGINATED_DIR="$FRONTEND_DIR/shop/[category]/p"
 SHOP_CAT_PAGINATED_TMP="$FRONTEND_DIR/shop/[category]/_p-disabled"
+SHOP_SORT_PAGINATED_DIR="$FRONTEND_DIR/shop/[category]/[sort]/p"
+SHOP_SORT_PAGINATED_TMP="$FRONTEND_DIR/shop/[category]/[sort]/_p-disabled"
 NOT_FOUND="$FRONTEND_DIR/not-found.tsx"
 NOT_FOUND_TMP="$FRONTEND_DIR/_not-found.tsx.bak"
 BUILD_INDEX="node_modules/next/dist/build/index.js"
@@ -29,6 +31,7 @@ restore() {
   [ -d "$SEARCH_TMP" ]              && mv "$SEARCH_TMP" "$SEARCH_DIR"
   [ -d "$SHOP_PAGINATED_TMP" ]      && mv "$SHOP_PAGINATED_TMP" "$SHOP_PAGINATED_DIR"
   [ -d "$SHOP_CAT_PAGINATED_TMP" ]  && mv "$SHOP_CAT_PAGINATED_TMP" "$SHOP_CAT_PAGINATED_DIR"
+  [ -d "$SHOP_SORT_PAGINATED_TMP" ] && mv "$SHOP_SORT_PAGINATED_TMP" "$SHOP_SORT_PAGINATED_DIR"
   [ -f "$NOT_FOUND_TMP" ]           && mv "$NOT_FOUND_TMP" "$NOT_FOUND"
   [ -f "$BUILD_INDEX_BAK" ] && mv "$BUILD_INDEX_BAK" "$BUILD_INDEX"
   rm -f "$PATCH_SCRIPT"
@@ -58,11 +61,17 @@ if [ -n "$CI" ]; then
   MAX_PER_CAT=$(PGPASSWORD=password psql -h localhost -U payload -d payload -t \
     -c "SELECT COALESCE(MAX(n),0) FROM (SELECT COUNT(*) AS n FROM products p JOIN products_tags t ON t.parent_id = p.id WHERE p.active = true GROUP BY t.value) s;" \
     2>/dev/null | tr -d ' \n')
+  MAX_PER_SORT_CAT=$(PGPASSWORD=password psql -h localhost -U payload -d payload -t \
+    -c "SELECT COALESCE(MAX(n),0) FROM (SELECT COUNT(*) AS n FROM products p JOIN products_tags t ON t.parent_id = p.id WHERE p.active = true AND t.value IN ('drink','eat') GROUP BY t.value) s;" \
+    2>/dev/null | tr -d ' \n')
 else
   TOTAL_ACTIVE=$(docker compose exec -T db psql -U payload -d payload -t \
     -c "SELECT COUNT(*) FROM products WHERE active = true;" 2>/dev/null | tr -d ' \n')
   MAX_PER_CAT=$(docker compose exec -T db psql -U payload -d payload -t \
     -c "SELECT COALESCE(MAX(n),0) FROM (SELECT COUNT(*) AS n FROM products p JOIN products_tags t ON t.parent_id = p.id WHERE p.active = true GROUP BY t.value) s;" \
+    2>/dev/null | tr -d ' \n')
+  MAX_PER_SORT_CAT=$(docker compose exec -T db psql -U payload -d payload -t \
+    -c "SELECT COALESCE(MAX(n),0) FROM (SELECT COUNT(*) AS n FROM products p JOIN products_tags t ON t.parent_id = p.id WHERE p.active = true AND t.value IN ('drink','eat') GROUP BY t.value) s;" \
     2>/dev/null | tr -d ' \n')
 fi
 
@@ -78,6 +87,16 @@ if [[ ! "$MAX_PER_CAT" =~ ^[0-9]+$ ]] || [ "$MAX_PER_CAT" -le 20 ]; then
   [ -d "$SHOP_CAT_PAGINATED_DIR" ] && mv "$SHOP_CAT_PAGINATED_DIR" "$SHOP_CAT_PAGINATED_TMP"
 else
   echo "  /shop/[category]/p — keeping (max $MAX_PER_CAT products in a category)"
+fi
+
+# Capacity-sorted pages (/shop/drink/largest/p/2): same rule, counted over the sortable
+# categories only. Keep the IN (...) list in sync with CAPACITY_SORT_CATEGORIES in
+# src/utilities/capacitySort.ts.
+if [[ ! "$MAX_PER_SORT_CAT" =~ ^[0-9]+$ ]] || [ "$MAX_PER_SORT_CAT" -le 20 ]; then
+  echo "  /shop/[category]/[sort]/p — hiding (max ${MAX_PER_SORT_CAT:-unknown} per sortable category, need >20)"
+  [ -d "$SHOP_SORT_PAGINATED_DIR" ] && mv "$SHOP_SORT_PAGINATED_DIR" "$SHOP_SORT_PAGINATED_TMP"
+else
+  echo "  /shop/[category]/[sort]/p — keeping (max $MAX_PER_SORT_CAT products in a sortable category)"
 fi
 
 echo "→ Patching Next.js to skip error-page generation (not needed for GitHub Pages)..."

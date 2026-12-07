@@ -1,6 +1,7 @@
 import type { Payload } from 'payload'
 
-/** Shop categories that get the capacity sort pills, and the sort options (URL segment → label). */
+/** Shop categories that get the capacity sort pills, and the sort options (URL segment → label).
+ *  Keep scripts/build-static.sh's sortable-category list (IN ('drink','eat')) in sync. */
 export const CAPACITY_SORT_CATEGORIES = ['drink', 'eat'] as const
 export const CAPACITY_SORTS = {
   largest: 'Largest First',
