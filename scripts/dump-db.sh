@@ -8,6 +8,9 @@
 # This makes the snapshot a CI build input, NOT a full backup of your database.
 set -e
 
+# Always write to <repo>/db/, whatever folder this is run from.
+cd "$(dirname "$0")/.."
+
 DUMP_FILE="db/snapshot.sql"
 CONTAINER=$(docker ps --filter "name=redletterclay-db" --format "{{.Names}}" | head -1)
 

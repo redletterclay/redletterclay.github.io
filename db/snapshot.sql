@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict IcqZxzHCW17wH31nWFEmo7n6CEJreJ5xfBAK4MJWdh9gCxjcSVeEZ8zFePld6bk
+\restrict 0sTelPODZEsMOOkJlKYcAnfLvy9D9yjqPoiNgcTkL9SfXqJ7lm8a8mCsl8DwepZ
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -6009,7 +6009,7 @@ COPY public.products (id, admin_title, sku, title, name, price, featured, thumb_
 149	M-0077-BLU — Mug	M-0077-BLU	Mug - Electric Blue	Mug	55	f	904	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug with carvings designed for coffee and tea lovers alike. The curved body and thick handle give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4	395	16.4	electric-6	t	t	2026-11-30 02:47:24.863+00	2026-11-30 02:45:54.057+00	b0qn	\N	\N	\N	\N	t
 160	J-0011-BLU — Jar	J-0011-BLU	Stoneware Jar - Salt Cellar / Jewelry Holder	Jar	70	t	973	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "left", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A hand-carved ceramic lidded jar finished in a cobalt blue glaze, offering a surface with subtle depth and variation encouraging the hand to see what's hidden inside. Lined with a food safe white glaze.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "left", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Both functional and decorative, this stoneware jar transitions beautifully from kitchen counter to tabletop, adding one-of-a-kind visual interest, intention, and artisan character to your home.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	4.5	2.5	387	7.75	electric-6	t	t	2026-12-05 21:38:32.705+00	2026-12-05 14:50:14.175+00	b0s	\N	\N	\N	\N	t
 150	M-0078-PNK — Mug	M-0078-PNK	Stoneware Mug - Tan & Pink	Mug	55	f	909	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and handle design give the form a distinctive silhouette while maintaining a comfortable grip in hand.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	4	373	15.17	electric-6	t	t	2026-11-30 03:08:29.079+00	2026-11-30 03:08:12.144+00	b0k1	\N	\N	\N	\N	t
-161	B-0018-BLU — MED Bowl	B-0018-BLU	Stoneware Ceramic Bowl - Turquoise over Speckled Clay	MED Bowl	46	f	977	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A medium wheel thrown bowl perfect for entrees. Dipped in a turquoise glaze over a speckled clay body.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Durable stoneware bowls are made to last a lifetime — bringing beauty, balance, and intention to the meals you return to every day.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	7	3	490	50	electric-6	t	t	2026-12-05 21:42:40.613+00	2026-12-05 15:05:57.445+00	b0oy	\N	\N	\N	\N	t
+161	B-0018-BLU — MED Bowl	B-0018-BLU	Stoneware Ceramic Bowl - Turquoise over Speckled Clay	MED Bowl	46	f	977	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A medium wheel thrown bowl perfect for entrees. Dipped in a turquoise glaze over a speckled clay body.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Durable stoneware bowls are made to last a lifetime — bringing beauty, balance, and intention to the meals you return to every day.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": null}}	7	3	490	33	electric-6	t	t	2026-12-07 23:08:32.977+00	2026-12-05 15:05:57.445+00	b0oy	\N	\N	\N	\N	t
 151	M-0079-PNK — Mug	M-0079-PNK	Handmade Ceramic Mug - Pink & White	Mug	55	f	914	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "An ample wheel-thrown mug designed for coffee and tea lovers alike. The curved body and handle design give the form a distinctive silhouette while maintaining a comfortable grip in hand. Glazed white & pink over a speckled slip.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "start", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Each mug carries subtle variation and layered detail. Crafted from durable stoneware, it’s a functional yet expressive piece made to elevate your daily coffee or tea ritual. Cared for well, it will warm your hands for many winters to come.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.75	4.25	423	17.14	electric-6	t	t	2026-11-30 03:22:30.46+00	2026-11-30 03:21:25.587+00	b0k1i	\N	\N	\N	\N	t
 104	T-0011-PUR — Petal Tray	T-0011-PUR	Petal Tray - Glacier	Petal Tray	28	f	697	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A slipcast ceramic petal tray designed to add a delicate, sculptural touch to your table or vanity. The gently curved form is perfect for serving condiments, dipping sauces, olives, tea bags, or small bites, making it a charming addition to dinner parties, charcuterie boards, and everyday meals.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Beyond the table, this versatile stoneware tray doubles as a jewelry dish for rings and earrings or a catchall for small essentials. Both decorative and functional, the handmade ceramic design brings subtle color, texture, and artisan craftsmanship to any space.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	0.75	110	\N	electric-6	t	t	2026-12-05 15:07:26.438+00	2026-10-14 01:57:54.703+00	b0ki	5.5	\N	\N	\N	t
 116	T-0020-YEL — Petal Tray	T-0020-YEL	Ceramic Petal Tray - Yellow	Petal Tray	28	f	741	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "A slipcast ceramic petal tray designed to add a delicate, sculptural touch to your table or vanity. The gently curved form is perfect for serving condiments, dipping sauces, olives, tea bags, or small bites, making it a charming addition to dinner parties, charcuterie boards, and everyday meals.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}, {"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Beyond the table, this versatile stoneware tray doubles as a jewelry dish for rings and earrings or a catchall for small essentials. Both decorative and functional, the handmade ceramic design brings subtle color, texture, and artisan craftsmanship to any space.", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"mode": "normal", "text": "\\t", "type": "tab", "style": "", "detail": 2, "format": 0, "version": 1}], "direction": null, "textStyle": "", "textFormat": 0}], "direction": null}}	3.6	0.75	110	\N	electric-6	t	t	2026-12-05 15:07:26.438+00	2026-10-14 16:55:05.4+00	b0ui	5.5	\N	\N	\N	t
@@ -6705,9 +6705,6 @@ COPY public.products_images (_order, _parent_id, id, image_id) FROM stdin;
 2	149	6b0ce3211b8b9b962e27086c	901
 3	149	6b0ce3271b8b9b962e27086e	902
 4	149	6b0ce32b1b8b9b962e270870	903
-1	161	6b1427fab3615c4a6978dd4b	975
-2	161	6b1427f5b3615c4a6978dd49	974
-3	161	6b142800b3615c4a6978dd4d	976
 1	155	6b0cfdd37b265b9f67178915	934
 1	150	6b0ce7ef1b8b9b962e270872	905
 2	150	6b0ce7f51b8b9b962e270874	906
@@ -6716,6 +6713,9 @@ COPY public.products_images (_order, _parent_id, id, image_id) FROM stdin;
 2	155	6b0cfddb7b265b9f67178917	935
 3	155	6b0cfddf7b265b9f67178919	936
 4	155	6b0cfde27b265b9f6717891b	937
+1	161	6b1427fab3615c4a6978dd4b	975
+2	161	6b1427f5b3615c4a6978dd49	974
+3	161	6b142800b3615c4a6978dd4d	976
 1	151	6b0ceb901b8b9b962e27087a	910
 2	151	6b0ceb951b8b9b962e27087c	911
 3	151	6b0ceb991b8b9b962e27087e	912
@@ -7290,14 +7290,14 @@ COPY public.products_rels (id, "order", parent_id, path, products_id) FROM stdin
 2519	1	160	relatedProducts	159
 2520	2	160	relatedProducts	111
 2521	3	160	relatedProducts	115
-2522	1	161	relatedProducts	146
-2523	2	161	relatedProducts	140
-2524	3	161	relatedProducts	102
-2525	4	161	relatedProducts	115
 2526	1	155	relatedProducts	153
 2527	2	155	relatedProducts	139
 2528	3	155	relatedProducts	138
 2529	4	155	relatedProducts	154
+2530	1	161	relatedProducts	146
+2531	2	161	relatedProducts	140
+2532	3	161	relatedProducts	102
+2533	4	161	relatedProducts	115
 \.
 
 
@@ -7317,7 +7317,7 @@ COPY public.products_tags ("order", parent_id, value, id) FROM stdin;
 1	90	eat	890
 1	71	drink	891
 1	136	drink	1263
-1	161	eat	1374
+1	161	eat	1376
 1	46	pour	892
 1	56	pour	1166
 1	74	display	894
@@ -7952,14 +7952,14 @@ SELECT pg_catalog.setval('public.products_id_seq', 161, true);
 -- Name: products_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.products_rels_id_seq', 2529, true);
+SELECT pg_catalog.setval('public.products_rels_id_seq', 2533, true);
 
 
 --
 -- Name: products_tags_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.products_tags_id_seq', 1375, true);
+SELECT pg_catalog.setval('public.products_tags_id_seq', 1376, true);
 
 
 --
@@ -12546,5 +12546,5 @@ ALTER TABLE ONLY public.users_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict IcqZxzHCW17wH31nWFEmo7n6CEJreJ5xfBAK4MJWdh9gCxjcSVeEZ8zFePld6bk
+\unrestrict 0sTelPODZEsMOOkJlKYcAnfLvy9D9yjqPoiNgcTkL9SfXqJ7lm8a8mCsl8DwepZ
 
