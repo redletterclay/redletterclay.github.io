@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 0sTelPODZEsMOOkJlKYcAnfLvy9D9yjqPoiNgcTkL9SfXqJ7lm8a8mCsl8DwepZ
+\restrict 5tAxzeEBQAtNmq9WsfOXUH9hBZfrCkGUwhZrlCmoMYhZc3J0KsHpaShbUIMOAEW
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -7608,7 +7608,7 @@ COPY public.stockists_stockists (_order, _parent_id, id, name, info, address, ma
 --
 
 COPY public.store_settings (id, store_open, updated_at, created_at, closed_message) FROM stdin;
-1	t	2026-10-12 21:22:42.584+00	2026-05-21 15:45:30.29+00	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "Thanks to everyone who came to the Fall edition of  The Chicago Pottery Market. It was such a great turnout. My online store will be down for a few weeks while I work on restocking. If you'd like to be notified when it reopens, please ", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"id": "6aaad75d3eff237b8db67fae", "type": "link", "fields": {"url": "https://dashboard.mailerlite.com/forms/1180415/139804329901032987/share", "newTab": true, "linkType": "custom"}, "format": "", "indent": 0, "version": 3, "children": [{"mode": "normal", "text": "sign up for the mailing list", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null}, {"mode": "normal", "text": ".", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}
+1	f	2026-12-10 16:53:40.206+00	2026-05-21 15:45:30.29+00	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "The online store is closed for an in person market this weekend: the holiday edition of  The Chicago Pottery Market. See the ", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"id": "6b1ad8ea9d6ab53142c6b240", "type": "link", "fields": {"url": "/events", "linkType": "custom"}, "format": "", "indent": 0, "version": 3, "children": [{"mode": "normal", "text": "events", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null}, {"mode": "normal", "text": " page for more information. I hope to see you there!", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}
 \.
 
 
@@ -7875,14 +7875,14 @@ SELECT pg_catalog.setval('public.payload_kv_id_seq', 1, false);
 -- Name: payload_locked_documents_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 876, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 878, true);
 
 
 --
 -- Name: payload_locked_documents_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1557, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1559, true);
 
 
 --
@@ -12546,5 +12546,5 @@ ALTER TABLE ONLY public.users_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 0sTelPODZEsMOOkJlKYcAnfLvy9D9yjqPoiNgcTkL9SfXqJ7lm8a8mCsl8DwepZ
+\unrestrict 5tAxzeEBQAtNmq9WsfOXUH9hBZfrCkGUwhZrlCmoMYhZc3J0KsHpaShbUIMOAEW
 
