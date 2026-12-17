@@ -153,6 +153,10 @@ export const Products: CollectionConfig<'products'> = {
                 active: { equals: true },
                 ...(id ? { id: { not_in: [id] } } : {}),
               }),
+              // filterOptions only limits the admin picker. Without this, Payload's default
+              // validator re-checks it on save, so a product can't be saved once one of its
+              // related products sells (active = false). The product page hides inactive ones.
+              validate: () => true,
             },
           ],
         },
