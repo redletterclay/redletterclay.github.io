@@ -5,6 +5,11 @@ import Link from 'next/link'
 
 type HeroImage = { url: string; alt?: string; position?: string }
 
+// Toggle: true = static PNG title overlay (welcome-overlay.png) centered over the slides.
+// Set to false to restore the original HTML text overlay (ornaments + "Welcome to Red Letter Clay").
+const USE_IMAGE_OVERLAY = true
+const IMAGE_OVERLAY_SRC = '/assets/img/welcome-overlay.png'
+
 type Props = {
   images: HeroImage[]
 }
@@ -15,7 +20,7 @@ export function LgHero({ images }: Props) {
 
   useEffect(() => {
     if (!multi) return
-    const id = setInterval(() => setIndex((i) => (i + 1) % images.length), 5000)
+    const id = setInterval(() => setIndex((i) => (i + 1) % images.length), 7000)
     return () => clearInterval(id)
   }, [multi, images.length])
 
@@ -54,16 +59,39 @@ export function LgHero({ images }: Props) {
         />
       ))}
 
-      {/* Overlay — gradient darkest at centre where text sits */}
+      {/* Overlay — flat dark tint over the whole image for title contrast */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'linear-gradient(to bottom, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.05) 100%)',
+          background: 'rgba(0,0,0,0.3)',
         }}
       />
 
-      {/* Title + ornament */}
+      {/* Image title overlay — fixed above the fading slides, never moves with them */}
+      {USE_IMAGE_OVERLAY && (
+        <img
+          src={IMAGE_OVERLAY_SRC}
+          alt="Welcome to Red Letter Clay — handmade in Chicago by Davey Ball"
+          className="animate__animated animate__fadeIn"
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            zIndex: 1,
+            width: 'min(90%, 900px)',
+            maxHeight: '70%',
+            height: 'auto',
+            objectFit: 'contain',
+            pointerEvents: 'none',
+            userSelect: 'none',
+          }}
+        />
+      )}
+
+      {/* Title + ornament (original text overlay — shown when USE_IMAGE_OVERLAY is false) */}
+      {!USE_IMAGE_OVERLAY && (
       <div
         className="animate__animated animate__fadeIn"
         style={{
@@ -125,6 +153,7 @@ export function LgHero({ images }: Props) {
           </h4>
         </div>
       </div>
+      )}
     </div>
   )
 }
