@@ -168,7 +168,7 @@ export function EventCard({
       >
         {/* Row 1: DAY DATE MONTH | TIME */}
         <div className="event-row1" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <h2 className="fc-1" style={{ margin: 0, fontWeight: 400, fontSize: '1.4rem' }}>
+          <h2 className="fc-1" style={{ margin: 0, fontWeight: isUpcoming ? 700 : 400, fontSize: '1.4rem' }}>
             {day}, {month} {date}
           </h2>
           {event.time && (
