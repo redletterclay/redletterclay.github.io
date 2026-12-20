@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict KU2n04GooSlgIa1bcVRwGvMgzkk04T7Cc7bbfuEmnN1JF0jlmVLZ8s7bZ1ef6gX
+\restrict H3Ywl1mfb3dfS6btjvcLxWgbdsbXozRK2a8R4mXkD6OisscfgmJfyYX30KpiYeU
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -7611,7 +7611,7 @@ COPY public.stockists_stockists (_order, _parent_id, id, name, info, address, ma
 --
 
 COPY public.store_settings (id, store_open, updated_at, created_at, closed_message) FROM stdin;
-1	f	2026-12-19 14:29:57.954+00	2026-05-21 15:45:30.29+00	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "The online store is closed for an in person market this weekend: the Gnarly or Nice Market. See the ", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"id": "6b1ad8ea9d6ab53142c6b240", "type": "link", "fields": {"url": "/events", "linkType": "custom"}, "format": "", "indent": 0, "version": 3, "children": [{"mode": "normal", "text": "events", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null}, {"mode": "normal", "text": " page for more information. I hope to see you there!", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}
+1	t	2026-12-20 22:16:35.427+00	2026-05-21 15:45:30.29+00	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "children": [{"type": "paragraph", "format": "", "indent": 0, "version": 1, "children": [{"mode": "normal", "text": "The online store is closed for an in person market this weekend: the Gnarly or Nice Market. See the ", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}, {"id": "6b1ad8ea9d6ab53142c6b240", "type": "link", "fields": {"url": "/events", "linkType": "custom"}, "format": "", "indent": 0, "version": 3, "children": [{"mode": "normal", "text": "events", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": null}, {"mode": "normal", "text": " page for more information. I hope to see you there!", "type": "text", "style": "", "detail": 0, "format": 0, "version": 1}], "direction": "ltr", "textStyle": "", "textFormat": 0}], "direction": "ltr"}}
 \.
 
 
@@ -7878,14 +7878,14 @@ SELECT pg_catalog.setval('public.payload_kv_id_seq', 1, false);
 -- Name: payload_locked_documents_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 888, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 889, true);
 
 
 --
 -- Name: payload_locked_documents_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1570, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1571, true);
 
 
 --
@@ -12549,5 +12549,5 @@ ALTER TABLE ONLY public.users_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict KU2n04GooSlgIa1bcVRwGvMgzkk04T7Cc7bbfuEmnN1JF0jlmVLZ8s7bZ1ef6gX
+\unrestrict H3Ywl1mfb3dfS6btjvcLxWgbdsbXozRK2a8R4mXkD6OisscfgmJfyYX30KpiYeU
 
