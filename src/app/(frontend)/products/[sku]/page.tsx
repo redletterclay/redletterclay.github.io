@@ -269,7 +269,7 @@ export default async function ProductPage({ params: paramsPromise }: Args) {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingLeft: '0.75rem', paddingRight: '0.75rem', paddingBottom: '0.25rem', fontSize: '1.25rem' }}>
                           <i className="fa-solid fa-radiation fc-1" aria-hidden="true" />
                           <h5 className="alt" style={{ textTransform: 'uppercase', margin: 0, color: '#6E4E3C', fontSize: 'inherit' }}>
-                            Microwave safe
+                            Not recommended for microwave use
                           </h5>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingLeft: '0.75rem', paddingRight: '0.75rem', fontSize: '1.25rem' }}>

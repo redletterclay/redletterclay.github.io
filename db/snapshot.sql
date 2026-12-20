@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict BgcXDoPJ9S6DqvI1mBaRyRMqnHVPQPvPzGoISFPS8DMzQoMRtvlZP1ytF866ceq
+\restrict KU2n04GooSlgIa1bcVRwGvMgzkk04T7Cc7bbfuEmnN1JF0jlmVLZ8s7bZ1ef6gX
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -4196,6 +4196,8 @@ COPY public.faq_items (_order, _parent_id, id, question, answer) FROM stdin;
 2	1	69b9b75e69dbb2a2af382bb3	Do you accept commissions?	Very rarely but I love to collaborate with other craftspeople, artists and small businesses. If you have a project in mind reach out with details. I require 50% payment up front before any project begins.
 3	1	69b9b77d69dbb2a2af382bb5	I own a brick and mortar storefront. Will you do consignment or wholesale?	I'm very open to consignment and wholesale partnerships. Reach out and let's discuss.
 4	1	6a91c20a70e1451ce525320f	What's the best way to stay updated with upcoming markets and store updates?	Sign up to my mailing list.
+5	1	6b284aabb0bc0129e477a27e	Can I use these in a microwave?	I do not recommend using your handmade pottery in the microwave. This could cause thermal shock due to uneven heating and potentially crack your piece.
+6	1	6b284b0db0bc0129e477a280	Can I put these in a dishwasher?	Yes, all my items are dishwasher safe, including high temperate sanitation cycles.
 \.
 
 
@@ -7876,14 +7878,14 @@ SELECT pg_catalog.setval('public.payload_kv_id_seq', 1, false);
 -- Name: payload_locked_documents_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 886, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_id_seq', 888, true);
 
 
 --
 -- Name: payload_locked_documents_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1568, true);
+SELECT pg_catalog.setval('public.payload_locked_documents_rels_id_seq', 1570, true);
 
 
 --
@@ -7904,7 +7906,7 @@ SELECT pg_catalog.setval('public.payload_preferences_id_seq', 175, true);
 -- Name: payload_preferences_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_preferences_rels_id_seq', 804, true);
+SELECT pg_catalog.setval('public.payload_preferences_rels_id_seq', 806, true);
 
 
 --
@@ -12547,5 +12549,5 @@ ALTER TABLE ONLY public.users_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict BgcXDoPJ9S6DqvI1mBaRyRMqnHVPQPvPzGoISFPS8DMzQoMRtvlZP1ytF866ceq
+\unrestrict KU2n04GooSlgIa1bcVRwGvMgzkk04T7Cc7bbfuEmnN1JF0jlmVLZ8s7bZ1ef6gX
 

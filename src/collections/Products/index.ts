@@ -205,6 +205,7 @@ export const Products: CollectionConfig<'products'> = {
             },
             {
               name: 'dishwasherSafe',
+              label: 'Display dishwasher warning',
               type: 'checkbox',
               defaultValue: false,
             },
